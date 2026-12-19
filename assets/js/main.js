@@ -128,7 +128,9 @@
     // Keep the site header out of the way once the tabs are pinned to the top
     const tabBar = document.querySelector(".case-tabs");
     addEventListener("scroll", () => {
-      header.classList.toggle("tabs-stuck", tabBar.getBoundingClientRect().top <= 0);
+      const stuck = tabBar.getBoundingClientRect().top <= 0;
+      header.classList.toggle("tabs-stuck", stuck);
+      tabBar.classList.toggle("stuck", stuck);
     }, { passive: true });
   }
 
