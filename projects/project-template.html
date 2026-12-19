@@ -31,24 +31,37 @@
       </dl>
     </section>
 
+    <!-- Section tabs: built automatically from each <section class="case-section">.
+         The tab label is the section's heading. To use a shorter label, add data-tab="Short label" to the section.
+         To add a section, copy a whole <section class="case-section"> block and give it a new id. -->
+    <nav class="case-tabs" aria-label="Sections of this project"><div class="case-tabs-inner"></div></nav>
+
     <figure class="case-cover reveal">
       <div class="img-ph parallax" data-label="Cover image"></div>
     </figure>
 
-    <section class="case-body">
-      <div class="case-col">
-        <h2 class="reveal"><span class="ph">Section heading</span></h2>
+    <div class="case-body">
+      <section class="case-section" id="section-1">
+        <h2 class="reveal"><span class="ph">Section one</span></h2>
         <p class="reveal"><span class="ph">Project text goes here, exactly as you write it.</span></p>
-      </div>
-      <div class="case-gallery">
-        <figure class="reveal"><div class="img-ph" data-label="Image"></div><figcaption><span class="ph">Caption</span></figcaption></figure>
-        <figure class="reveal"><div class="img-ph" data-label="Image"></div><figcaption><span class="ph">Caption</span></figcaption></figure>
-      </div>
-      <div class="case-col">
-        <h2 class="reveal"><span class="ph">Section heading</span></h2>
-        <p class="reveal"><span class="ph">More project text.</span></p>
-      </div>
-    </section>
+      </section>
+      <section class="case-section" id="section-2">
+        <h2 class="reveal"><span class="ph">Section two</span></h2>
+        <p class="reveal"><span class="ph">Project text goes here, exactly as you write it.</span></p>
+        <div class="case-gallery">
+          <figure class="reveal"><div class="img-ph" data-label="Image"></div><figcaption><span class="ph">Caption</span></figcaption></figure>
+          <figure class="reveal"><div class="img-ph" data-label="Image"></div><figcaption><span class="ph">Caption</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="case-section" id="section-3">
+        <h2 class="reveal"><span class="ph">Section three</span></h2>
+        <p class="reveal"><span class="ph">Project text goes here, exactly as you write it.</span></p>
+      </section>
+      <section class="case-section" id="section-4">
+        <h2 class="reveal"><span class="ph">Section four</span></h2>
+        <p class="reveal"><span class="ph">Project text goes here, exactly as you write it.</span></p>
+      </section>
+    </div>
 
     <a class="next-project reveal" href="project-template.html">
       <span class="eyebrow">Next project</span>

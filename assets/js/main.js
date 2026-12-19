@@ -89,6 +89,49 @@
     document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
   }
 
+  // Project pages: build section tabs from each .case-section and highlight the one in view
+  const tabWrap = document.querySelector(".case-tabs-inner");
+  const caseSections = document.querySelectorAll(".case-section[id]");
+  if (tabWrap && caseSections.length) {
+    caseSections.forEach((sec) => {
+      const a = document.createElement("a");
+      a.className = "case-tab";
+      a.href = "#" + sec.id;
+      a.textContent = sec.dataset.tab || (sec.querySelector("h2") || {}).textContent || sec.id;
+      tabWrap.appendChild(a);
+    });
+    const tabs = tabWrap.querySelectorAll(".case-tab");
+    let activeId = null;
+    const setActive = (id) => id !== activeId && (activeId = id, tabs.forEach((t) => {
+      const on = t.getAttribute("href") === "#" + id;
+      t.classList.toggle("active", on);
+      if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+      if (on && tabWrap.scrollWidth > tabWrap.clientWidth) {
+        tabWrap.scrollTo({ left: t.offsetLeft - tabWrap.clientWidth / 2 + t.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
+      }
+    }));
+    // Active tab = the last section whose top has passed just under the tab bar.
+    // After a tab click, that tab stays active until the visitor scrolls by hand
+    // (short sections near the end of the page can't reach the top on their own).
+    let picked = null;
+    tabs.forEach((t) => t.addEventListener("click", () => { picked = t.getAttribute("href").slice(1); setActive(picked); }));
+    ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, () => { picked = null; }, { passive: true }));
+    const spyTabs = () => {
+      if (picked) return;
+      let current = caseSections[0].id;
+      caseSections.forEach((sec) => { if (sec.getBoundingClientRect().top <= innerHeight * 0.3) current = sec.id; });
+      setActive(current);
+    };
+    addEventListener("scroll", spyTabs, { passive: true });
+    spyTabs();
+
+    // Keep the site header out of the way once the tabs are pinned to the top
+    const tabBar = document.querySelector(".case-tabs");
+    addEventListener("scroll", () => {
+      header.classList.toggle("tabs-stuck", tabBar.getBoundingClientRect().top <= 0);
+    }, { passive: true });
+  }
+
   // Project filters
   const filters = document.querySelectorAll(".filter");
   filters.forEach((btn) => btn.addEventListener("click", () => {
