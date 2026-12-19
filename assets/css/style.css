@@ -243,6 +243,36 @@ p { margin: 0 0 1em; }
   border-top: 1px solid var(--line);
 }
 
+/* Cookie banner (only shown to visitors in Europe) */
+.consent {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 80;
+  max-width: 440px; margin-left: auto;
+  background: var(--ink); color: var(--bg);
+  padding: 1.1rem 1.2rem; border-radius: 10px; font-size: .9rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.consent.show { opacity: 1; transform: none; }
+.consent p { margin: 0 0 .9rem; }
+.consent a { text-decoration: underline; }
+.consent-actions { display: flex; gap: .5rem; justify-content: flex-end; }
+.consent button, .btn {
+  font: inherit; font-size: .9rem; cursor: pointer; min-height: 44px;
+  padding: .5rem 1.1rem; border-radius: 999px;
+  background: transparent; color: inherit; border: 1px solid currentColor;
+}
+.consent button.primary { background: var(--bg); color: var(--ink); border-color: var(--bg); }
+.consent button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Privacy page */
+.prose { max-width: 62ch; margin: 0 auto; padding: 9rem var(--pad) 5rem; }
+.prose h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 300; }
+.prose h2 { font-size: 1.5rem; margin-top: 2.2rem; }
+.prose a { text-decoration: underline; }
+.site-footer span + a { margin-left: auto; }
+.site-footer > a:last-child { margin-left: 1.5rem; }
+
 /* ---------- Project (case study) page ---------- */
 .case-hero { max-width: var(--max); margin: 0 auto; padding: 9rem var(--pad) 3rem; }
 .case-title { font-size: clamp(2.6rem, 7vw, 6rem); font-weight: 300; letter-spacing: -.01em; }
