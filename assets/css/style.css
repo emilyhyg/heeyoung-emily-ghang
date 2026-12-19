@@ -246,6 +246,9 @@ p { margin: 0 0 1em; }
   display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none;
 }
 .case-tabs-inner::-webkit-scrollbar { display: none; }
+/* Centered; auto margins (not justify-content) so tabs stay reachable when they overflow on small screens */
+.case-tab:first-child { margin-left: auto; }
+.case-tab:last-child { margin-right: auto; }
 .case-tab {
   position: relative; flex: none;
   padding: 1rem .9rem; font-size: .92rem; color: var(--muted);
