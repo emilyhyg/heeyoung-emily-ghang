@@ -1,0 +1,87 @@
+// Small, dependency-free motion helpers for the portfolio.
+(function () {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Hero title slide-up on load
+  requestAnimationFrame(() => document.body.classList.add("loaded"));
+
+  // Footer year
+  const y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  // Fade-in on scroll, with a small stagger for siblings
+  const reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach((el) => el.classList.add("in"));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const siblings = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+        el.style.transitionDelay = Math.min(siblings.indexOf(el), 5) * 90 + "ms";
+        el.classList.add("in");
+        io.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  // Header: solid after scrolling, hides on scroll down, returns on scroll up
+  const header = document.querySelector(".site-header");
+  const bar = document.querySelector(".progress");
+  const parallax = document.querySelectorAll(".parallax");
+  let lastY = 0;
+  function onScroll() {
+    const sy = window.scrollY;
+    header.classList.toggle("scrolled", sy > 40);
+    header.classList.toggle("hidden", sy > lastY && sy > 400 && !document.querySelector(".nav.open"));
+    lastY = sy;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
+    if (!reduce) parallax.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      el.style.transform = `translateY(${(r.top / innerHeight) * -8}%)`;
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menu";
+    }));
+  }
+
+  // Highlight the nav link for the section in view
+  const links = document.querySelectorAll('.nav a[href^="#"]');
+  if (links.length && "IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+  }
+
+  // Project filters
+  const filters = document.querySelectorAll(".filter");
+  filters.forEach((btn) => btn.addEventListener("click", () => {
+    filters.forEach((b) => b.classList.toggle("is-active", b === btn));
+    const f = btn.dataset.filter;
+    document.querySelectorAll(".project").forEach((p) => {
+      p.classList.toggle("is-hidden", f !== "all" && p.dataset.cat !== f);
+    });
+  }));
+})();

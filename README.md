@@ -1,0 +1,19 @@
+# Heeyoung Emily Ghang · Research Portfolio
+
+A static site (plain HTML, CSS and a little JavaScript, no build step), made for GitHub Pages.
+
+## Files
+
+- `index.html`: the home page (About, Research, Projects, Publications, Contact)
+- `projects/project-template.html`: a project page. Copy it once per project.
+- `assets/css/style.css`: all styling. Colors and fonts are at the top under "Design tokens".
+- `assets/js/main.js`: motion (fade-ins, header behavior, project filters)
+- `assets/images/`: put your images here
+
+## Placeholders
+
+Anything highlighted with a dashed outline on the page is a placeholder. In the HTML these are wrapped in `<span class="ph">…</span>`. Replace the text and remove the `ph` class. Gray striped boxes are image placeholders: replace `<div class="img-ph" ...></div>` with `<img src="assets/images/your-file.jpg" alt="description">`.
+
+## Preview locally
+
+Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
