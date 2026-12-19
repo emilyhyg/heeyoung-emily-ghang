@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Heeyoung Emily Ghang · Research Portfolio</title>
   <meta name="description" content="Research portfolio of Heeyoung Emily Ghang.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -168,7 +167,9 @@
     <section id="contact" class="section contact">
       <div class="section-label reveal">Contact</div>
       <h2 class="contact-title reveal"><span class="ph">A short invitation to get in touch</span></h2>
-      <a class="contact-email reveal" href="#"><span class="ph">your.email@example.com</span></a>
+      <!-- Email: put the part before @ in data-user and the part after @ in data-domain.
+           The address is assembled in the browser so simple spam bots can't read it from the HTML. -->
+      <a class="contact-email reveal js-email" data-user="your.name" data-domain="example.com" href="#contact"><span class="ph">Email (enable JavaScript to see it)</span></a>
       <ul class="socials reveal">
         <li><a href="#"><span class="ph">Google Scholar</span></a></li>
         <li><a href="#"><span class="ph">ORCID</span></a></li>

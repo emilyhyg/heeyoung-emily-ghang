@@ -9,6 +9,20 @@
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  // Email: assembled here so the address never appears whole in the HTML
+  document.querySelectorAll(".js-email").forEach((a) => {
+    const addr = a.dataset.user + "@" + a.dataset.domain;
+    a.href = "mailto:" + addr;
+    (a.querySelector(".ph") || a).textContent = addr;
+  });
+
+  // Links to other sites open in a new tab without giving that site access to this page
+  document.querySelectorAll('a[href^="http"]').forEach((a) => {
+    if (a.host === location.host) return;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+
   // Fade-in on scroll, with a small stagger for siblings
   const reveals = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
