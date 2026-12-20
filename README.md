@@ -4,7 +4,7 @@ A static site (plain HTML, CSS and a little JavaScript, no build step), made for
 
 ## Files
 
-- `index.html`: the home page (About, Research, Projects, Publications, Contact)
+- `index.html`: the whole site on one scrolling page: the photo wall (home), About, Research & Projects (Research, Publications & Talks, Projects, Industry Projects) and Fun
 - `projects/project-template.html`: a project page. Copy it once per project.
 - `assets/css/style.css`: all styling. Colors and fonts are at the top under "Design tokens".
 - `assets/js/main.js`: motion (fade-ins, header behavior, section tabs)
@@ -20,5 +20,5 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 
 ## Designs on this branch
 
-- The site at the top level is the **lab notebook** design.
+- The site at the top level is the **lab notebook** design with a one-page layout and a photo wall held up by round stickers.
 - `editorial/` holds a complete copy of the site in the **editorial journal** design. Same pages and placeholders; only the home page and stylesheet differ. Whichever design is chosen gets moved to the top level before launch.

@@ -111,8 +111,8 @@
         if (!e.isIntersecting) return;
         links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
       });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    links.forEach((l) => { const s = document.getElementById(l.getAttribute("href").slice(1)); if (s) spy.observe(s); });
   }
 
   // Project pages: build section tabs from each .case-section and highlight the one in view

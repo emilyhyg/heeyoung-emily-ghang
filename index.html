@@ -14,173 +14,280 @@
   <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="index.html">Heeyoung "Emily" Ghang</a>
+    <a class="brand" href="#top">Heeyoung "Emily" Ghang</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
-      <a href="about.html">About</a>
-      <a href="projects.html">Research &amp; Projects</a>
-      <a href="fun.html">Fun</a>
+      <a href="#about">About</a>
+      <a href="#research-projects">Research &amp; Projects</a>
+      <a href="#fun">Fun</a>
     </nav>
   </header>
 
-  <main class="notebook">
-    <!-- ============ ENTRY 001: COVER ============ -->
-    <section class="cover">
-      <dl class="entry-meta rise">
-        <div><dt>Notebook</dt><dd>Research portfolio</dd></div>
-        <div><dt>Entry</dt><dd>001</dd></div>
-        <div><dt>Date</dt><dd id="today"></dd></div>
-      </dl>
-      <h1 class="display"><span class="line"><span>Heeyoung</span></span><span class="line"><span><em>&ldquo;Emily&rdquo;</em> Ghang</span></span></h1>
-      <div class="cover-grid">
-        <figure class="specimen rise">
-          <span class="tape" aria-hidden="true"></span>
+  <main>
+    <!-- ============ HOME: PHOTO WALL ============
+         Photos and notes stuck to the wall with round stickers.
+         To use a real photo, replace <div class="img-ph" ...></div> with <img src="assets/images/your-file.jpg" alt="description">.
+         Sticker colours: add s-green, s-blue, s-red, s-brown or s-mustard to a .sticker. -->
+    <section id="top" class="wall" aria-label="Introduction">
+      <div class="wall-grid">
+        <figure class="w w-portrait"><span class="sticker s-green" aria-hidden="true"></span>
           <img src="assets/images/emily-portrait.jpg" width="720" height="720" alt="Photo of Heeyoung Emily Ghang" decoding="async">
-          <figcaption>Fig. 01</figcaption>
-          <span class="note note-photo" aria-hidden="true">&larr; that&rsquo;s me!</span>
         </figure>
-        <div class="cover-text">
-          <p class="lede rise"><span class="ph">A short heading about you</span></p>
-          <p class="rise"><span class="ph">Your research identity statement goes here, in your own words.</span></p>
-          <p class="cover-links rise">
-            <a class="link-arrow" href="about.html">Full profile <span aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="#"><span class="ph">Download CV</span> <span aria-hidden="true">↓</span></a>
-          </p>
+
+        <div class="w w-name"><span class="sticker s-blue" aria-hidden="true"></span>
+          <p class="w-kicker">Research portfolio</p>
+          <h1>Heeyoung <em>&ldquo;Emily&rdquo;</em> Ghang</h1>
+        </div>
+
+        <a class="w w-photo w-p1" href="#projects"><span class="sticker s-brown" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Project image"></div>
+          <span class="w-caption"><span class="ph">Project title one</span></span>
+        </a>
+
+        <div class="w w-intro"><span class="sticker s-mustard" aria-hidden="true"></span>
+          <p class="w-lede"><span class="ph">A short heading about you</span></p>
+          <p><span class="ph">Your research identity statement goes here, in your own words.</span></p>
+          <a class="w-link" href="#about">Full profile ↓</a>
+        </div>
+
+        <a class="w w-photo w-p2" href="#projects"><span class="sticker s-green" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Project image"></div>
+          <span class="w-caption"><span class="ph">Project title two</span></span>
+        </a>
+
+        <a class="w w-cv" href="#"><span class="sticker s-red" aria-hidden="true"></span>
+          <span class="w-big">CV</span>
+          <span class="w-link"><span class="ph">Download CV</span> ↓</span>
+        </a>
+
+        <a class="w w-photo w-p3" href="#projects"><span class="sticker s-blue" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Project image"></div>
+          <span class="w-caption"><span class="ph">Project title three</span></span>
+        </a>
+
+        <div class="w w-pubs"><span class="sticker s-brown" aria-hidden="true"></span>
+          <p class="w-kicker">Selected publications</p>
+          <ul>
+            <li><a href="#"><span class="ph">Publication title one</span> ↗</a></li>
+            <li><a href="#"><span class="ph">Publication title two</span> ↗</a></li>
+            <li><a href="#"><span class="ph">Publication title three</span> ↗</a></li>
+          </ul>
+          <a class="w-link" href="#publications">All publications ↓</a>
+        </div>
+
+        <a class="w w-photo w-f1" href="#fun"><span class="sticker s-red" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Photo"></div>
+          <span class="w-caption"><span class="ph">Fun caption</span></span>
+        </a>
+
+        <a class="w w-photo w-p4" href="#projects"><span class="sticker s-mustard" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Project image"></div>
+          <span class="w-caption"><span class="ph">Project title four</span></span>
+        </a>
+
+        <a class="w w-photo w-f2" href="#fun"><span class="sticker s-blue" aria-hidden="true"></span>
+          <div class="img-ph" data-label="Photo"></div>
+          <span class="w-caption"><span class="ph">Fun caption</span></span>
+        </a>
+
+        <div class="w w-contact"><span class="sticker s-green" aria-hidden="true"></span>
+          <p class="w-kicker">Contact</p>
+          <a class="js-email" data-user="hyoungriver" data-domain="gmail.com" href="#contact">Email (enable JavaScript to see it)</a>
+          <a href="https://www.linkedin.com/in/emily-heeyoung-ghang/">LinkedIn ↗</a>
+          <a href="#"><span class="ph">Google Scholar</span> ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ CONTENTS ============ -->
-    <!-- Each row links to a project page. On a computer, hovering a row shows its picture by the cursor:
-         put each project's image inside the matching <figure> in .toc-preview (same order as the rows). -->
-    <section id="index" class="section toc">
-      <header class="section-head">
-        <span class="section-label reveal">Contents</span>
-        <h2 class="section-title reveal">Research &amp; Projects</h2>
-        <a class="link-arrow reveal" href="projects.html">See all <span aria-hidden="true">→</span></a>
-      </header>
-      <ol class="toc-list">
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">01</span>
-            <span class="toc-title"><span class="ph">Project title one</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Research</span>
-          </a>
-        </li>
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">02</span>
-            <span class="toc-title"><span class="ph">Project title two</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Research</span>
-          </a>
-        </li>
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">03</span>
-            <span class="toc-title"><span class="ph">Project title three</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Research</span>
-          </a>
-        </li>
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">04</span>
-            <span class="toc-title"><span class="ph">Project title four</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Research</span>
-          </a>
-        </li>
-      </ol>
-      <h3 class="sub-label reveal">Industry Projects</h3>
-      <ol class="toc-list">
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">05</span>
-            <span class="toc-title"><span class="ph">Industry project title one</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Industry</span>
-          </a>
-        </li>
-        <li class="toc-row reveal">
-          <a href="projects/project-template.html">
-            <span class="toc-num">06</span>
-            <span class="toc-title"><span class="ph">Industry project title two</span></span>
-            <span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-kind">Industry</span>
-          </a>
-        </li>
-      </ol>
-      <div class="toc-preview" aria-hidden="true">
-        <figure><div class="img-ph" data-label="Project 01 image"></div></figure>
-        <figure><div class="img-ph" data-label="Project 02 image"></div></figure>
-        <figure><div class="img-ph" data-label="Project 03 image"></div></figure>
-        <figure><div class="img-ph" data-label="Project 04 image"></div></figure>
-        <figure><div class="img-ph" data-label="Industry 01 image"></div></figure>
-        <figure><div class="img-ph" data-label="Industry 02 image"></div></figure>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section about">
+      <div class="section-label reveal">About</div>
+      <div class="about-grid">
+        <figure class="portrait reveal"><span class="sticker" aria-hidden="true"></span>
+          <!-- PLACEHOLDER: replace with <img src="assets/images/portrait.jpg" alt="..."> -->
+          <img src="assets/images/emily-portrait.jpg" width="720" height="720" alt="Photo of Heeyoung Emily Ghang" decoding="async">
+        </figure>
+        <div class="about-text">
+          <p class="about-lede reveal"><span class="ph">Your one-line research statement goes here.</span></p>
+          <h2 class="reveal"><span class="ph">A short heading about you</span></h2>
+          <p class="reveal"><span class="ph">Your bio paragraph goes here. Who you are, where you work or study, and what questions drive your research.</span></p>
+          <p class="reveal"><span class="ph">A second paragraph, if you want one.</span></p>
+          <a class="link-arrow reveal" href="#"><span class="ph">Download CV</span> <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ REFERENCES ============ -->
-    <section class="section publications">
-      <header class="section-head">
-        <span class="section-label reveal">References</span>
-        <h2 class="section-title reveal">Selected Publications &amp; Talks</h2>
-        <a class="link-arrow reveal" href="projects.html#publications">All publications <span aria-hidden="true">→</span></a>
-      </header>
+    <!-- ============ RESEARCH & PROJECTS ============ -->
+    <section id="research-projects" class="group">
+    <div class="group-title"><h2 class="page-title reveal">Research &amp; Projects</h2></div>
+    <section id="research" class="section research">
+      <div class="section-label reveal">Research</div>
+      <h2 class="big-statement reveal">
+        <span class="ph">A larger statement about your research identity, in your words.</span>
+      </h2>
+      <div class="themes">
+        <article class="theme reveal">
+          <span class="theme-num">1</span>
+          <h3><span class="ph">Research theme one</span></h3>
+          <p><span class="ph">A short description of this theme.</span></p>
+        </article>
+        <article class="theme reveal">
+          <span class="theme-num">2</span>
+          <h3><span class="ph">Research theme two</span></h3>
+          <p><span class="ph">A short description of this theme.</span></p>
+        </article>
+        <article class="theme reveal">
+          <span class="theme-num">3</span>
+          <h3><span class="ph">Research theme three</span></h3>
+          <p><span class="ph">A short description of this theme.</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications" class="section publications">
+      <div class="section-label reveal">Publications &amp; Talks</div>
       <ol class="pub-list">
         <li class="pub reveal">
-          <span class="pub-year">[1]</span>
+          <span class="pub-year ph">Year</span>
           <div>
-            <p class="pub-title"><span class="ph">Publication title one</span></p>
-            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+            <p class="pub-title"><span class="ph">Title of the paper or talk</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue</span></p>
           </div>
           <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
         </li>
         <li class="pub reveal">
-          <span class="pub-year">[2]</span>
+          <span class="pub-year ph">Year</span>
           <div>
-            <p class="pub-title"><span class="ph">Publication title two</span></p>
-            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+            <p class="pub-title"><span class="ph">Title of the paper or talk</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue</span></p>
           </div>
           <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
         </li>
         <li class="pub reveal">
-          <span class="pub-year">[3]</span>
+          <span class="pub-year ph">Year</span>
           <div>
-            <p class="pub-title"><span class="ph">Publication title three</span></p>
-            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+            <p class="pub-title"><span class="ph">Title of the paper or talk</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue</span></p>
           </div>
           <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
         </li>
       </ol>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section projects">
+      <div class="section-label reveal">Projects</div>
+      <div class="project-grid">
+        <!-- Copy one <a class="project"> block per project, and point href at that project's page. -->
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Project 01</span>
+            <h2><span class="ph">Project title one</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Project 02</span>
+            <h2><span class="ph">Project title two</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Project 03</span>
+            <h2><span class="ph">Project title three</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Project 04</span>
+            <h2><span class="ph">Project title four</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ INDUSTRY PROJECTS ============ -->
+    <section id="industry-projects" class="section projects industry-projects">
+      <div class="section-label reveal">Industry Projects</div>
+      <div class="project-grid">
+        <!-- Copy one <a class="project"> block per industry project, and point href at that project's page. -->
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Industry 01</span>
+            <h2><span class="ph">Industry project title one</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+        <a class="project reveal" href="projects/project-template.html">
+          <div class="project-media"><span class="sticker" aria-hidden="true"></span><div class="img-ph" data-label="Project image"></div></div>
+          <div class="project-meta">
+            <span class="project-label">Industry 02</span>
+            <h2><span class="ph">Industry project title two</span></h2>
+            <p><span class="ph">One-line summary of the project.</span></p>
+          </div>
+        </a>
+      </div>
+    </section>
+
     </section>
 
     <!-- ============ FUN ============ -->
-    <section class="section fun-teaser">
-      <header class="section-head">
-        <span class="section-label reveal">Margin notes</span>
-        <h2 class="section-title reveal">Fun</h2>
-        <a class="link-arrow reveal" href="fun.html">More <span aria-hidden="true">→</span></a>
-      </header>
-      <div class="fun-strip">
-        <a class="reveal" href="fun.html"><figure class="taped"><span class="tape" aria-hidden="true"></span><div class="img-ph" data-label="Photo"></div><figcaption><span class="ph">Fun caption</span></figcaption></figure></a>
-        <a class="reveal" href="fun.html"><figure class="taped"><span class="tape" aria-hidden="true"></span><div class="img-ph" data-label="Photo"></div><figcaption><span class="ph">Fun caption</span></figcaption></figure></a>
-      </div>
-    </section>
+    <section id="fun" class="section fun">
+      <div class="section-label reveal">Fun</div>
+      <h2 class="fun-title reveal"><span class="ph">A playful line about you outside of research</span></h2>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section say-hello">
-      <header class="section-head">
-        <span class="section-label reveal">Correspondence</span>
-        <h2 class="section-title reveal">Contact</h2>
-      </header>
-      <p class="hello-line reveal"><a class="js-email" data-user="hyoungriver" data-domain="gmail.com" href="#contact">Email (enable JavaScript to see it)</a></p>
-      <p class="hello-links reveal">
-        <a class="link-arrow" href="https://www.linkedin.com/in/emily-heeyoung-ghang/">LinkedIn <span aria-hidden="true">↗</span></a>
-        <a class="link-arrow" href="#"><span class="ph">Google Scholar</span> <span aria-hidden="true">↗</span></a>
-      </p>
+      <!-- Snapshots: copy a <figure class="fun-card"> block to add more. Cards tilt automatically. -->
+      <div class="fun-wall">
+          <figure class="fun-card reveal"><span class="sticker" aria-hidden="true"></span>
+            <div class="img-ph" data-label="Photo"></div>
+            <figcaption><span class="ph">A caption for this photo</span></figcaption>
+          </figure>
+          <figure class="fun-card reveal"><span class="sticker" aria-hidden="true"></span>
+            <div class="img-ph" data-label="Photo"></div>
+            <figcaption><span class="ph">Something you love doing</span></figcaption>
+          </figure>
+          <figure class="fun-card reveal"><span class="sticker" aria-hidden="true"></span>
+            <div class="img-ph" data-label="Photo"></div>
+            <figcaption><span class="ph">A place, a pet, a hobby</span></figcaption>
+          </figure>
+          <figure class="fun-card reveal"><span class="sticker" aria-hidden="true"></span>
+            <div class="img-ph" data-label="Photo"></div>
+            <figcaption><span class="ph">Anything that feels like you</span></figcaption>
+          </figure>
+          <figure class="fun-card reveal"><span class="sticker" aria-hidden="true"></span>
+            <div class="img-ph" data-label="Photo"></div>
+            <figcaption><span class="ph">One more snapshot</span></figcaption>
+          </figure>
+      </div>
+
+      <div class="fun-lists">
+        <div class="fun-list reveal">
+          <h3><span class="ph">Currently reading</span></h3>
+          <p><span class="ph">Your answer</span></p>
+        </div>
+        <div class="fun-list reveal">
+          <h3><span class="ph">On repeat</span></h3>
+          <p><span class="ph">Your answer</span></p>
+        </div>
+        <div class="fun-list reveal">
+          <h3><span class="ph">Making on the side</span></h3>
+          <p><span class="ph">Your answer</span></p>
+        </div>
+        <div class="fun-list reveal">
+          <h3><span class="ph">Fun fact</span></h3>
+          <p><span class="ph">Your answer</span></p>
+        </div>
+      </div>
     </section>
   </main>
 
