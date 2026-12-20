@@ -724,3 +724,9 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
 
 /* scan line removed (Emily, 12-20) */
 .board::after { display: none; animation: none; }
+
+/* ---------- NO DARK OUTLINES ON CARDS (Emily, 12-20) ---------- */
+.pin, a.pin:hover, a.pin:focus-visible, .pin:hover,
+.cv, .clipping, .sticky, .fun-card { outline: 0; }
+.pin.cv, a.pin.cv:hover, a.pin.cv:focus-visible { filter: drop-shadow(6px 6px 0 rgba(60, 35, 15, .32)); }
+a.pin:focus-visible { outline: 3px solid var(--holo); outline-offset: 3px; } /* keyboard focus stays visible */
