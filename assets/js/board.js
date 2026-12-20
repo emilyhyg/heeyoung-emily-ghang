@@ -77,8 +77,36 @@
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     const dot = (x, y, a) => { ctx.globalAlpha = a; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); };
+    // glossy Frutiger Aero style fish, 10x6 pixels: o body, h highlight, f fin, e eye, w shine
+    const FISH = [
+      "..ff......",
+      ".ohhoo..f.",
+      "owhhooo.ff",
+      "oeooooooff",
+      ".ooooo..f.",
+      "..ff......",
+    ];
+    const COL = { o: "#ff9b3d", h: "#ffd28a", f: "#ec6a1f", e: "#1d2b4f", w: "#ffffff" };
+    const drawFish = () => {
+      // swims back and forth across the globe, bobbing a little
+      const t = frame % 64, dir = t < 32 ? 1 : -1, p = t < 32 ? t / 31 : (63 - t) / 31;
+      const fx = Math.round(5 + p * 12), fy = Math.round(13 + Math.sin(frame / 5) * 1.5);
+      FISH.forEach((row, y) => [...row].forEach((c, x) => {
+        if (c === ".") return;
+        ctx.fillStyle = COL[c];
+        const px = dir === 1 ? fx + (9 - x) : fx + x; // face the way it swims
+        dot(px, fy + y, 1);
+      }));
+      // two little bubbles rising from its mouth
+      ctx.fillStyle = "#ffffff";
+      const mouth = dir === 1 ? fx + 10 : fx - 1;
+      [0, 9].forEach((o) => { const b = (frame + o) % 18; dot(mouth + (b > 9 ? 1 : 0), fy + 2 - b * .5, b < 14 ? .9 : .4); });
+    };
     const render = () => {
       ctx.clearRect(0, 0, 32, 32);
+      // faint water inside the globe
+      ctx.fillStyle = "#bdf1ff"; ctx.globalAlpha = .35;
+      ctx.beginPath(); ctx.arc(16, 16, 12.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#7fe3ff";
       const cx = 15.5, cy = 15.5, R = 13;
       for (let a = 0; a < 360; a += 3) { const r = a * Math.PI / 180; dot(cx + R * Math.cos(r), cy + R * Math.sin(r), 1); }
@@ -87,7 +115,7 @@
         const k = Math.cos((frame / 24 + m / 3) * Math.PI * 2);
         for (let a = 0; a < 360; a += 4) { const r = a * Math.PI / 180; dot(cx + R * k * Math.cos(r), cy + R * Math.sin(r), .6); }
       }
-      ctx.fillStyle = "#e6fbff"; dot(cx, cy, 1);
+      drawFish();
       ctx.globalAlpha = 1;
       frame++;
     };
