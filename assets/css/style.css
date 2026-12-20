@@ -29,6 +29,7 @@
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
 
+  --header-h: 62px;       /* height of the sticky header */
   --max: 1240px;
   --pad: clamp(1.25rem, 4vw, 3rem);
   --ease: cubic-bezier(.2, .7, .1, 1);
@@ -88,7 +89,7 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid transparent;
 }
 .site-header.scrolled { background: rgba(248, 246, 241, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
-.site-header.hidden, .site-header.tabs-stuck { transform: translateY(-100%); }
+/* The header stays visible on every section (sticky). */
 .brand { font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: -.01em; line-height: 1; }
 .nav { display: flex; gap: 2rem; }
 /* Nav links: plain Inter text, underline slides in on hover and on the section in view */
@@ -226,7 +227,7 @@ main > .section > .section-label, .group .section > .section-label { display: bl
 main > .section > .section-label::before, .group .section > .section-label::before { content: "§ "; }
 #about .section-label + .about-grid { margin-top: 0; }
 .fun-card .sticker, .project-media .sticker, .portrait .sticker { top: -9px; }
-html { scroll-padding-top: 70px; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -307,7 +308,7 @@ html { scroll-padding-top: 70px; }
 .case-facts div { padding: 1rem 1rem 0 0; }
 .case-facts dt { font: 500 .7rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
 .case-facts dd { margin: 0; }
-.case-tabs { position: sticky; top: 0; z-index: 45; background: rgba(248, 246, 241, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.case-tabs { position: sticky; top: var(--header-h); z-index: 45; background: rgba(248, 246, 241, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .case-tabs-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); display: flex; justify-content: center; gap: 2rem; overflow-x: auto; scrollbar-width: none; }
 .case-tabs-inner::-webkit-scrollbar { display: none; }
 .case-tab { flex: none; padding: 1rem 0; font-size: .88rem; color: var(--muted); border-bottom: 2px solid transparent; transition: color .3s, border-color .3s; }
@@ -316,7 +317,7 @@ html { scroll-padding-top: 70px; }
 .case-cover { max-width: var(--max); margin: 3rem auto 0; padding: 0 var(--pad); overflow: hidden; }
 .case-cover .img-ph { aspect-ratio: 16 / 9; min-height: 0; box-shadow: 0 12px 28px rgba(0,0,0,.1); }
 .case-body { max-width: 760px; margin: 0 auto; padding: 0 var(--pad); }
-.case-section { padding-top: 4.5rem; scroll-margin-top: 3rem; }
+.case-section { padding-top: 4.5rem; scroll-margin-top: calc(var(--header-h) + 3rem); }
 .case-section h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 1.2rem; }
 .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
 .case-gallery figure { margin: 0; }
@@ -352,6 +353,7 @@ html { scroll-padding-top: 70px; }
 
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 860px) {
+  :root { --header-h: 72px; }
   .menu-toggle { display: inline-flex; align-items: center; }
   .nav {
     position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; gap: 1.2rem;

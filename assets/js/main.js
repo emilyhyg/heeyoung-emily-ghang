@@ -75,7 +75,6 @@
   function onScroll() {
     const sy = window.scrollY;
     header.classList.toggle("scrolled", sy > 40);
-    header.classList.toggle("hidden", sy > lastY && sy > 400 && !document.querySelector(".nav.open"));
     lastY = sy;
     const max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.transform = `scaleX(${max > 0 ? sy / max : 0})`;
@@ -154,8 +153,7 @@
     // Keep the site header out of the way once the tabs are pinned to the top
     const tabBar = document.querySelector(".case-tabs");
     addEventListener("scroll", () => {
-      const stuck = tabBar.getBoundingClientRect().top <= 0;
-      header.classList.toggle("tabs-stuck", stuck);
+      const stuck = tabBar.getBoundingClientRect().top <= header.offsetHeight + 1;
       tabBar.classList.toggle("stuck", stuck);
     }, { passive: true });
   }
