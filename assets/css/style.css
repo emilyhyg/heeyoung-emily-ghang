@@ -530,7 +530,7 @@ a.pin:hover, a.pin:focus-visible, .pin:hover { transform: rotate(0deg) scale(1.0
 .subject-row { display: grid; grid-template-columns: 36% 1fr; gap: 1rem; align-items: center; }
 .subject-photo {
   display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
-  border: 5px solid #fff; box-shadow: 0 2px 3px rgba(40, 20, 5, .2), 0 6px 12px rgba(40, 20, 5, .2);
+  border: 0; box-shadow: 0 2px 3px rgba(40, 20, 5, .2), 0 6px 12px rgba(40, 20, 5, .2);
   transform: rotate(-2.5deg);
 }
 .subject-text { min-width: 0; }
