@@ -10,8 +10,8 @@
    ========================================================= */
 :root {
   color-scheme: light;
-  --bg: #efe6d4;          /* beige page */
-  --paper: #f8f1e3;       /* cards */
+  --bg: #fbf8f0;          /* cream white page */
+  --paper: #fffdf7;       /* cards */
   --ink: #2a2118;         /* dark brown text */
   --muted: #6f604f;
   --line: rgba(90, 65, 40, .2);
@@ -87,7 +87,7 @@ p { margin: 0 0 1em; }
 }
 .site-header::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: rgba(239, 230, 212, .82);
+  background: rgba(251, 248, 240, .82);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--line);
   opacity: 0; transition: opacity .4s var(--ease);
@@ -436,7 +436,7 @@ a.pin:hover, a.pin:focus-visible, .pin:hover { transform: rotate(0deg) scale(1.0
 
 /* Section tabs on project pages */
 .case-tabs { position: sticky; top: 0; z-index: 40; margin: 1.5rem 0 2rem; transition: background .3s, box-shadow .3s; }
-.case-tabs.stuck { background: rgba(239, 230, 212, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
+.case-tabs.stuck { background: rgba(251, 248, 240, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .case-tabs-inner:empty { display: none; }
 .case-tabs-inner {
   max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
