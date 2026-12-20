@@ -609,7 +609,7 @@ a.pin:hover, a.pin:focus-visible, .pin:hover { transform: rotate(0deg) translate
 .px-holo.alt { animation-delay: -.6s; }
 @keyframes pxblink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .mote { width: 4px; height: 4px; border-radius: 0; box-shadow: none; animation-timing-function: steps(24); }
-.holo-canvas { position: absolute; left: 61%; top: 72%; width: 124px; height: 124px; z-index: 3; image-rendering: pixelated; pointer-events: none; animation: hover-float 2.4s steps(4) infinite; filter: drop-shadow(0 0 0 transparent); }
+.holo-canvas { position: absolute; left: 58.5%; top: 37.5%; width: 84px; height: 84px; z-index: 3; image-rendering: pixelated; pointer-events: none; animation: hover-float 2.4s steps(4) infinite; filter: drop-shadow(0 0 0 transparent); }
 
 /* panels, buttons and the rest of the site */
 .panel, .about-grid, .theme, .pub-list, .fun-lists, .case-facts, .prose { border: 2px solid var(--outline); border-radius: 0; box-shadow: var(--hard); }
@@ -708,7 +708,7 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
   clip-path: none; outline: 0; box-shadow: none; background: transparent; isolation: isolate;
   filter: drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(6px 6px 0 rgba(60, 35, 15, .32));
 }
-.pin.cv { padding: 2.6rem .8rem 1.6rem; width: 9.5%; min-width: 118px; }
+.pin.cv { padding: 2.2rem .8rem .8rem; width: 9.5%; min-width: 118px; }
 .cv::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
