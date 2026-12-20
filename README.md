@@ -7,7 +7,8 @@ A static site (plain HTML, CSS and a little JavaScript, no build step), made for
 - `index.html`: the home page (About, Research, Projects, Publications, Contact)
 - `projects/project-template.html`: a project page. Copy it once per project.
 - `assets/css/style.css`: all styling. Colors and fonts are at the top under "Design tokens".
-- `assets/js/main.js`: motion (fade-ins, header behavior, project filters)
+- `assets/js/main.js`: motion (fade-ins, header behavior, section tabs)
+- `assets/js/study.js`: draws the bookshelves behind the desk on the home page
 - `assets/images/`: put your images here
 
 ## Placeholders
