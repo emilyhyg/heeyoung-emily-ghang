@@ -151,8 +151,7 @@ main, .site-footer, .page-main { position: relative; z-index: 2; }
 /* ---------- Round stickers that hold photos and notes to the wall ---------- */
 .sticker {
   position: absolute; z-index: 3; top: -9px; left: 50%; width: 20px; height: 20px; border-radius: 50%;
-  translate: -50% 0; background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.5), transparent 46%), var(--s, var(--s-green));
-  box-shadow: 0 1px 1.5px rgba(0,0,0,.28), inset 0 -1px 2px rgba(0,0,0,.18);
+  translate: -50% 0; background: var(--s, var(--s-green)); /* flat: no shading or highlight */
 }
 .s-green { --s: var(--s-green); } .s-blue { --s: var(--s-blue); } .s-red { --s: var(--s-red); }
 .s-brown { --s: var(--s-brown); } .s-mustard { --s: var(--s-mustard); }
@@ -223,7 +222,6 @@ a.w:hover, .w:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: 0 2
 .w-contact  { grid-area: 7 / 6 / 9 / 7; --r: .5deg; --y: 22px; --i: 11; }
 
 /* one-page sections */
-.group-title { max-width: var(--max); margin: 0 auto; padding: clamp(5rem, 10vw, 8rem) var(--pad) 0; }
 main > .section > .section-label, .group .section > .section-label { display: block; padding-bottom: 1rem; border-bottom: 1px solid var(--line); margin-bottom: 2rem; color: var(--accent); }
 main > .section > .section-label::before, .group .section > .section-label::before { content: "§ "; }
 #about .section-label + .about-grid { margin-top: 0; }
