@@ -655,8 +655,7 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
 .cv-stamp { font-family: var(--mono); }
 
 /* =========================================================
-   AQUA BOARD (Frutiger Aero): light blue board with big pixels,
-   pixel fish in pixel bubbles (drawn by board.js), pixel-edged cards
+   AQUA BOARD: light blue board with big tile-sized pixels
    ========================================================= */
 :root {
   --glow: 0 0 0 2px #1aa7dd, 0 0 0 4px var(--holo), 0 0 0 6px rgba(255, 255, 255, .7);
@@ -668,30 +667,22 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
 }
 .board {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .35), transparent 45%),
-    repeating-conic-gradient(#bfe8f7 0 25%, #addff3 0 50%) 0 0 / 24px 24px;
+    linear-gradient(180deg, rgba(255, 255, 255, .3), transparent 45%),
+    repeating-conic-gradient(#bfe8f7 0 25%, #addff3 0 50%) 0 0 / 128px 128px;
   box-shadow: 0 0 0 8px #eefaff, 0 0 0 14px #8fd3ec, 0 0 0 16px var(--outline), 14px 14px 0 16px rgba(30, 80, 110, .22);
 }
-.board::before { background-image: linear-gradient(rgba(255,255,255,.18) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.18) 2px, transparent 2px); background-size: 48px 48px; }
+/* tile grout */
+.board::before { background-image: linear-gradient(rgba(255,255,255,.55) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.55) 2px, transparent 2px); background-size: 64px 64px; mask-image: none; -webkit-mask-image: none; }
 .board::after { background: linear-gradient(transparent, rgba(255, 255, 255, .25) 50%, transparent); }
-.aquarium { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; image-rendering: pixelated; pointer-events: none; }
 .px-holo { fill: #1597cf; }
 .px-holo.alt { fill: #fff; }
 .mote { background: #fff; }
 
-/* pixel edges: the paper is a clipped layer behind the content,
-   so the dark pixel outline (drop-shadow on the card) follows the stepped shape */
-.cv, .clipping, .sticky {
-  background: transparent; clip-path: none; outline: 0; box-shadow: none; isolation: isolate;
-  filter: drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(6px 6px 0 rgba(30, 60, 80, .3));
-}
-.cv::after, .clipping::after, .sticky::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-.clipping { padding-top: 1.7rem; padding-bottom: 1.4rem; }
-.clipping::after { background: #ece3cf; clip-path: polygon(0% 12px, 4% 12px, 4% 6px, 8% 6px, 8% 12px, 12% 12px, 12% 0px, 16% 0px, 16% 0px, 20% 0px, 20% 0px, 24% 0px, 24% 6px, 28% 6px, 28% 0px, 32% 0px, 32% 6px, 36% 6px, 36% 0px, 40% 0px, 40% 0px, 44% 0px, 44% 0px, 48% 0px, 48% 0px, 52% 0px, 52% 0px, 56% 0px, 56% 0px, 60% 0px, 60% 0px, 64% 0px, 64% 0px, 68% 0px, 68% 12px, 72% 12px, 72% 12px, 76% 12px, 76% 0px, 80% 0px, 80% 6px, 84% 6px, 84% 0px, 88% 0px, 88% 12px, 92% 12px, 92% 0px, 96% 0px, 96% 0px, 100% 0px, 100% 6px, 100% 6px, 100% 12px, 100% calc(100% - 12px), 100% calc(100% - 0px), 100% calc(100% - 0px), 100% calc(100% - 12px), 96% calc(100% - 12px), 96% calc(100% - 0px), 92% calc(100% - 0px), 92% calc(100% - 6px), 88% calc(100% - 6px), 88% calc(100% - 0px), 84% calc(100% - 0px), 84% calc(100% - 6px), 80% calc(100% - 6px), 80% calc(100% - 6px), 76% calc(100% - 6px), 76% calc(100% - 12px), 72% calc(100% - 12px), 72% calc(100% - 6px), 68% calc(100% - 6px), 68% calc(100% - 0px), 64% calc(100% - 0px), 64% calc(100% - 6px), 60% calc(100% - 6px), 60% calc(100% - 6px), 56% calc(100% - 6px), 56% calc(100% - 0px), 52% calc(100% - 0px), 52% calc(100% - 6px), 48% calc(100% - 6px), 48% calc(100% - 6px), 44% calc(100% - 6px), 44% calc(100% - 0px), 40% calc(100% - 0px), 40% calc(100% - 0px), 36% calc(100% - 0px), 36% calc(100% - 0px), 32% calc(100% - 0px), 32% calc(100% - 6px), 28% calc(100% - 6px), 28% calc(100% - 12px), 24% calc(100% - 12px), 24% calc(100% - 12px), 20% calc(100% - 12px), 20% calc(100% - 6px), 16% calc(100% - 6px), 16% calc(100% - 12px), 12% calc(100% - 12px), 12% calc(100% - 12px), 8% calc(100% - 12px), 8% calc(100% - 6px), 4% calc(100% - 6px), 4% calc(100% - 6px), 0% calc(100% - 6px), 0 calc(100% - 12px)); }
-.sticky::after { background: #f8df8c; clip-path: polygon(0px 18px, 6px 18px, 6px 12px, 12px 12px, 12px 6px, 18px 6px, 18px 0, calc(100% - 18px) 0, calc(100% - 18px) 6px, calc(100% - 12px) 6px, calc(100% - 12px) 12px, calc(100% - 6px) 12px, calc(100% - 6px) 18px, calc(100% - 0px) 18px, 100% calc(100% - 18px), calc(100% - 6px) calc(100% - 18px), calc(100% - 6px) calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) calc(100% - 6px), calc(100% - 18px) calc(100% - 6px), calc(100% - 18px) calc(100% - 0px), 18px 100%, 12px calc(100% - 0px), 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0px calc(100% - 12px), 0px calc(100% - 18px)); }
-.cv { padding-top: 1.6rem; }
-.cv::after { background: #e3c98f; clip-path: polygon(0 24px, 0px 24px, 6px 24px, 6px 18px, 12px 18px, 12px 12px, 18px 12px, 18px 6px, 24px 6px, calc(100% - 24px) 0, calc(100% - 24px) 6px, calc(100% - 18px) 6px, calc(100% - 18px) 12px, calc(100% - 12px) 12px, calc(100% - 12px) 18px, calc(100% - 6px) 18px, calc(100% - 6px) 24px, calc(100% - 0px) 24px, 100% 100%, 0 100%); }
-a.pin.cv:hover, a.pin.cv:focus-visible, .pin.clipping:hover, .pin.sticky:hover { outline: 0; box-shadow: none; }
+/* CV, publications and contact use the same square edges as every other card */
+.cv, .clipping, .sticky { clip-path: none; filter: none; outline: 2px solid var(--outline); box-shadow: var(--hard); }
+.cv { background: #e3c98f; padding-top: 1.4rem; }
+.clipping { background: #ece3cf; }
+.sticky { background: #f8df8c; }
 @media (max-width: 820px) {
   .board { box-shadow: 0 0 0 6px #eefaff, 0 0 0 10px #8fd3ec, 0 0 0 12px var(--outline), 8px 8px 0 12px rgba(30, 80, 110, .22); }
 }
