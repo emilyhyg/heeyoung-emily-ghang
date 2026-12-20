@@ -695,3 +695,9 @@ a.pin.cv:hover, a.pin.cv:focus-visible, .pin.clipping:hover, .pin.sticky:hover {
 @media (max-width: 820px) {
   .board { box-shadow: 0 0 0 6px #eefaff, 0 0 0 10px #8fd3ec, 0 0 0 12px var(--outline), 8px 8px 0 12px rgba(30, 80, 110, .22); }
 }
+
+/* After the drop-in, cards are marked "landed" so the entrance never replays
+   (it used to restart when the mouse left a case card, making it vanish for a moment) */
+.pin.landed { animation: none; opacity: 1; translate: none; }
+.proj.landed { animation: pxglow 1.6s steps(1) infinite; }
+.proj.landed:hover, .proj.landed:focus-visible { animation: none; }

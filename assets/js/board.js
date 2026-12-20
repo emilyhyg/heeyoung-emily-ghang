@@ -165,7 +165,10 @@
   }
 
   // Pins land one after another
-  board.querySelectorAll(".pin").forEach((pin, i) => { pin.style.animationDelay = (0.08 * i).toFixed(2) + "s"; });
+  const pins = board.querySelectorAll(".pin");
+  pins.forEach((pin, i) => { pin.style.animationDelay = (0.08 * i).toFixed(2) + "s"; });
+  // once everything has landed, switch off the entrance so it never replays
+  setTimeout(() => pins.forEach((pin) => { pin.style.animationDelay = ""; pin.classList.add("landed"); }), 0.08 * pins.length * 1000 + 800);
 
   // Light motes drifting over the board
   for (let i = 0; i < 16; i++) {
