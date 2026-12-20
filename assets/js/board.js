@@ -2,11 +2,7 @@
 // To change what connects to what, edit LINKS below (names match each card's data-pin).
 (function () {
   const LINKS = [
-    // [from, to, style]  style: "red" yarn or "holo" (glowing light blue)
-    ["subject", "proj1", "holo"],
-    ["subject", "proj2", "holo"],
-    ["subject", "proj3", "holo"],
-    ["subject", "proj4", "holo"],
+    // [from, to, style]  style: "red" (drawn royal blue) or "holo" (blinking light blue)
     ["subject", "identity", "red"],
     ["subject", "cv", "red"],
     ["identity", "pubs", "red"],
