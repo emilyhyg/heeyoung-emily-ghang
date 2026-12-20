@@ -26,6 +26,7 @@
     return { x: r.left - b.left + r.width / 2, y: r.top - b.top + 9 };
   }
 
+  const PX = 4; // size of one string "pixel"
   function draw() {
     svg.innerHTML = "";
     const first = board.querySelector(".pin");
@@ -35,13 +36,67 @@
       const A = board.querySelector(`[data-pin="${a}"]`), B = board.querySelector(`[data-pin="${b}"]`);
       if (!A || !B) return;
       const p = pinPoint(A), q = pinPoint(B);
-      const sag = Math.min(60, Math.hypot(q.x - p.x, q.y - p.y) * 0.12);
-      const d = `M${p.x},${p.y} Q${(p.x + q.x) / 2},${(p.y + q.y) / 2 + sag} ${q.x},${q.y}`;
-      const path = document.createElementNS(NS, "path");
-      path.setAttribute("d", d);
-      path.setAttribute("class", "string string-" + style);
-      svg.appendChild(path);
+      const len = Math.hypot(q.x - p.x, q.y - p.y);
+      const sag = Math.min(60, len * 0.12);
+      const c = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 + sag };
+      // walk the sagging curve and snap it to a pixel grid
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "px-string");
+      const seen = new Set();
+      const steps = Math.ceil(len / 2);
+      let n = 0;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        const x = Math.round((u * u * p.x + 2 * u * t * c.x + t * t * q.x) / PX) * PX;
+        const y = Math.round((u * u * p.y + 2 * u * t * c.y + t * t * q.y) / PX) * PX;
+        const key = x + "," + y;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        n++;
+        if (style === "holo") {
+          if (n % 3 === 0) continue; // dashed
+          const r = document.createElementNS(NS, "rect");
+          r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", PX); r.setAttribute("height", PX);
+          r.setAttribute("class", "px-holo" + (Math.floor(n / 6) % 2 ? " alt" : ""));
+          g.appendChild(r);
+        } else {
+          const sh = document.createElementNS(NS, "rect");
+          sh.setAttribute("x", x + 2); sh.setAttribute("y", y + 3); sh.setAttribute("width", PX); sh.setAttribute("height", PX);
+          sh.setAttribute("class", "px-red-shade");
+          g.insertBefore(sh, g.firstChild);
+          const r = document.createElementNS(NS, "rect");
+          r.setAttribute("x", x); r.setAttribute("y", y); r.setAttribute("width", PX); r.setAttribute("height", PX);
+          r.setAttribute("class", "px-red");
+          g.appendChild(r);
+        }
+      }
+      svg.appendChild(g);
     });
+  }
+
+  // Pixel-art hologram globe: drawn at 32x32 and scaled up with crisp pixels
+  const cv = document.querySelector(".holo-canvas");
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    const dot = (x, y, a) => { ctx.globalAlpha = a; ctx.fillRect(Math.round(x), Math.round(y), 1, 1); };
+    const render = () => {
+      ctx.clearRect(0, 0, 32, 32);
+      ctx.fillStyle = "#7fe3ff";
+      const cx = 15.5, cy = 15.5, R = 13;
+      for (let a = 0; a < 360; a += 3) { const r = a * Math.PI / 180; dot(cx + R * Math.cos(r), cy + R * Math.sin(r), 1); }
+      [-7, 0, 7].forEach((dy) => { const rr = Math.sqrt(R * R - dy * dy); for (let x = -rr; x <= rr; x += 1) dot(cx + x, cy + dy, .7); });
+      for (let m = 0; m < 3; m++) {
+        const k = Math.cos((frame / 24 + m / 3) * Math.PI * 2);
+        for (let a = 0; a < 360; a += 4) { const r = a * Math.PI / 180; dot(cx + R * k * Math.cos(r), cy + R * Math.sin(r), .6); }
+      }
+      ctx.fillStyle = "#e6fbff"; dot(cx, cy, 1);
+      ctx.globalAlpha = 1;
+      frame++;
+    };
+    render();
+    if (!reduce) setInterval(render, 140);
   }
 
   // Pins land one after another
