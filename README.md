@@ -17,3 +17,8 @@ Anything highlighted with a dashed outline on the page is a placeholder. In the 
 ## Preview locally
 
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+
+## Designs on this branch
+
+- The site at the top level is the **lab notebook** design.
+- `editorial/` holds a complete copy of the site in the **editorial journal** design. Same pages and placeholders; only the home page and stylesheet differ. Whichever design is chosen gets moved to the top level before launch.
