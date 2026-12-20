@@ -692,3 +692,13 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
 .pin.landed { animation: none; opacity: 1; translate: none; }
 .proj.landed { animation: pxglow 1.6s steps(1) infinite; }
 .proj.landed:hover, .proj.landed:focus-visible { animation: none; }
+
+/* ---------- ROYAL BLUE STRINGS + SQUARE PINS ---------- */
+.px-red { fill: #2b4fd6; }
+.px-red-shade { fill: rgba(12, 28, 90, .3); }
+.string-red { stroke: #2b4fd6; }
+.pin::before {
+  width: 14px; height: 14px; margin-left: -7px; border-radius: 0; clip-path: none;
+  background: #2b4fd6;
+  box-shadow: inset 3px 3px 0 #7b97ff, inset -3px -3px 0 #16298a, 0 0 0 2px var(--outline), 3px 3px 0 rgba(30, 40, 80, .3);
+}
