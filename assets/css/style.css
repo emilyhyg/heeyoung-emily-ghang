@@ -567,3 +567,8 @@ a.pin:hover, a.pin:focus-visible, .pin:hover { transform: rotate(0deg) scale(1.0
 .project-meta h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin: .5rem 0 .35rem; }
 .project-meta p { margin: 0; color: var(--muted); }
 @media (max-width: 700px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* footer contact: email + Google Scholar on every page */
+.footer-contact { display: inline-flex; gap: 1.2rem; flex-wrap: wrap; }
+.footer-contact a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--holo-deep); text-underline-offset: 3px; }
+.footer-contact a:hover { color: var(--holo-deep); }
