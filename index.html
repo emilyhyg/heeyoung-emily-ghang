@@ -10,11 +10,11 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/analytics.js"></script>
 </head>
-<body>
+<body class="home">
   <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#board">Heeyoung "Emily" Ghang</a>
+    <a class="brand" href="index.html">Heeyoung "Emily" Ghang</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
       <a href="about.html">About</a>
@@ -23,112 +23,165 @@
     </nav>
   </header>
 
-  <main>
-
-    <!-- ============ DETECTIVE'S WALL (landing) ============ -->
-    <!-- Everything pinned here is an overview. Strings are drawn by assets/js/board.js
-         from the data-pin names listed at the top of that file. -->
-    <section class="wall" id="board" aria-label="Case board">
-      <div class="hud" aria-hidden="true"><span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span></div>
-      <div class="board">
-        <svg class="strings" aria-hidden="true"></svg>
-
-        <!-- Subject card: short heading about you -->
-        <div class="pin subject" data-pin="subject">
-          <span class="pin-label">Subject</span>
-          <div class="subject-row">
-            <img class="subject-photo" src="assets/images/emily-portrait.jpg" width="720" height="720" alt="Photo of Heeyoung Emily Ghang" decoding="async">
-            <div class="subject-text">
-              <p class="subject-name">Heeyoung Emily Ghang</p>
-              <h1 class="subject-heading"><span class="ph">A short heading about you</span></h1>
-              <a class="subject-more" href="about.html">Full profile →</a>
-            </div>
-          </div>
+  <main class="notebook">
+    <!-- ============ ENTRY 001: COVER ============ -->
+    <section class="cover">
+      <dl class="entry-meta rise">
+        <div><dt>Notebook</dt><dd>Research portfolio</dd></div>
+        <div><dt>Entry</dt><dd>001</dd></div>
+        <div><dt>Date</dt><dd id="today"></dd></div>
+      </dl>
+      <h1 class="display"><span class="line"><span>Heeyoung</span></span><span class="line"><span><em>&ldquo;Emily&rdquo;</em> Ghang</span></span></h1>
+      <div class="cover-grid">
+        <figure class="specimen rise">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/images/emily-portrait.jpg" width="720" height="720" alt="Photo of Heeyoung Emily Ghang" decoding="async">
+          <figcaption>Fig. 01</figcaption>
+          <span class="note note-photo" aria-hidden="true">&larr; that&rsquo;s me!</span>
+        </figure>
+        <div class="cover-text">
+          <p class="lede rise"><span class="ph">A short heading about you</span></p>
+          <p class="rise"><span class="ph">Your research identity statement goes here, in your own words.</span></p>
+          <p class="cover-links rise">
+            <a class="link-arrow" href="about.html">Full profile <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="#"><span class="ph">Download CV</span> <span aria-hidden="true">↓</span></a>
+          </p>
         </div>
-
-        <!-- Research identity: typed note -->
-        <div class="pin note" data-pin="identity">
-          <span class="pin-label">Research identity</span>
-          <p class="typed"><span class="ph">Your research identity statement goes here, in your own words.</span></p>
-        </div>
-
-        <!-- CV: tag -->
-        <a class="pin cv" data-pin="cv" href="#">
-          <span class="cv-stamp">CV</span>
-          <span class="cv-text"><span class="ph">Download CV</span> ↓</span>
-        </a>
-
-        <a class="pin proj proj-1" data-pin="proj1" href="projects/project-template.html">
-          <span class="pin-label">Case 01</span>
-          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
-          <span class="proj-title"><span class="ph">Project title one</span></span>
-          <span class="holo-tag" aria-hidden="true">Open case →</span>
-        </a>
-        <a class="pin proj proj-2" data-pin="proj2" href="projects/project-template.html">
-          <span class="pin-label">Case 02</span>
-          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
-          <span class="proj-title"><span class="ph">Project title two</span></span>
-          <span class="holo-tag" aria-hidden="true">Open case →</span>
-        </a>
-        <a class="pin proj proj-3" data-pin="proj3" href="projects/project-template.html">
-          <span class="pin-label">Case 03</span>
-          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
-          <span class="proj-title"><span class="ph">Project title three</span></span>
-          <span class="holo-tag" aria-hidden="true">Open case →</span>
-        </a>
-        <a class="pin proj proj-4" data-pin="proj4" href="projects/project-template.html">
-          <span class="pin-label">Case 04</span>
-          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
-          <span class="proj-title"><span class="ph">Project title four</span></span>
-          <span class="holo-tag" aria-hidden="true">Open case →</span>
-        </a>
-
-        <!-- Selected publications: newspaper clipping -->
-        <div class="pin clipping" data-pin="pubs">
-          <span class="pin-label">Selected publications</span>
-          <ul>
-            <li><a href="#"><span class="ph">Publication title one</span> ↗</a></li>
-            <li><a href="#"><span class="ph">Publication title two</span> ↗</a></li>
-            <li><a href="#"><span class="ph">Publication title three</span> ↗</a></li>
-          </ul>
-          <a class="clip-more" href="projects.html#publications">All publications →</a>
-        </div>
-
-        <!-- Fun pictures: polaroids -->
-        <a class="pin polaroid pol-1" data-pin="fun1" href="fun.html">
-          <span class="img-ph" data-label="Photo"></span>
-          <span class="pol-cap"><span class="ph">Fun caption</span></span>
-        </a>
-        <a class="pin polaroid pol-2" data-pin="fun2" href="fun.html">
-          <span class="img-ph" data-label="Photo"></span>
-          <span class="pol-cap"><span class="ph">Fun caption</span></span>
-        </a>
-
-        <!-- Contact: sticky note -->
-        <div class="pin sticky" data-pin="contact">
-          <span class="pin-label">Contact</span>
-          <a class="js-email sticky-email" data-user="hyoungriver" data-domain="gmail.com" href="#contact"><span class="ph">Email (enable JavaScript to see it)</span></a>
-          <a class="sticky-link" href="#"><span class="ph">Google Scholar</span></a>
-          <a class="sticky-link" href="https://www.linkedin.com/in/emily-heeyoung-ghang/">LinkedIn</a>
-        </div>
-
-        <!-- Hologram projected over the board -->
-        <svg class="holo-globe-board" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="46" class="hg-fill"/>
-          <circle cx="60" cy="60" r="46" class="hg-line"/>
-          <ellipse cx="60" cy="32" rx="37" ry="6.5" class="hg-line thin"/>
-          <ellipse cx="60" cy="60" rx="46" ry="8" class="hg-line thin"/>
-          <ellipse cx="60" cy="88" rx="37" ry="6.5" class="hg-line thin"/>
-          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian"/>
-          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m1"/>
-          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m2"/>
-          <circle cx="60" cy="60" r="3" class="hg-core"/>
-        </svg>
       </div>
-      <p class="wall-caption" aria-hidden="true">Case board · select a card to inspect</p>
+    </section>
+
+    <!-- ============ CONTENTS ============ -->
+    <!-- Each row links to a project page. On a computer, hovering a row shows its picture by the cursor:
+         put each project's image inside the matching <figure> in .toc-preview (same order as the rows). -->
+    <section id="index" class="section toc">
+      <header class="section-head">
+        <span class="section-label reveal">Contents</span>
+        <h2 class="section-title reveal">Research &amp; Projects</h2>
+        <a class="link-arrow reveal" href="projects.html">See all <span aria-hidden="true">→</span></a>
+      </header>
+      <ol class="toc-list">
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">01</span>
+            <span class="toc-title"><span class="ph">Project title one</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Research</span>
+          </a>
+        </li>
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">02</span>
+            <span class="toc-title"><span class="ph">Project title two</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Research</span>
+          </a>
+        </li>
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">03</span>
+            <span class="toc-title"><span class="ph">Project title three</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Research</span>
+          </a>
+        </li>
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">04</span>
+            <span class="toc-title"><span class="ph">Project title four</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Research</span>
+          </a>
+        </li>
+      </ol>
+      <h3 class="sub-label reveal">Industry Projects</h3>
+      <ol class="toc-list">
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">05</span>
+            <span class="toc-title"><span class="ph">Industry project title one</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Industry</span>
+          </a>
+        </li>
+        <li class="toc-row reveal">
+          <a href="projects/project-template.html">
+            <span class="toc-num">06</span>
+            <span class="toc-title"><span class="ph">Industry project title two</span></span>
+            <span class="toc-dots" aria-hidden="true"></span>
+            <span class="toc-kind">Industry</span>
+          </a>
+        </li>
+      </ol>
+      <div class="toc-preview" aria-hidden="true">
+        <figure><div class="img-ph" data-label="Project 01 image"></div></figure>
+        <figure><div class="img-ph" data-label="Project 02 image"></div></figure>
+        <figure><div class="img-ph" data-label="Project 03 image"></div></figure>
+        <figure><div class="img-ph" data-label="Project 04 image"></div></figure>
+        <figure><div class="img-ph" data-label="Industry 01 image"></div></figure>
+        <figure><div class="img-ph" data-label="Industry 02 image"></div></figure>
+      </div>
+    </section>
+
+    <!-- ============ REFERENCES ============ -->
+    <section class="section publications">
+      <header class="section-head">
+        <span class="section-label reveal">References</span>
+        <h2 class="section-title reveal">Selected Publications &amp; Talks</h2>
+        <a class="link-arrow reveal" href="projects.html#publications">All publications <span aria-hidden="true">→</span></a>
+      </header>
+      <ol class="pub-list">
+        <li class="pub reveal">
+          <span class="pub-year">[1]</span>
+          <div>
+            <p class="pub-title"><span class="ph">Publication title one</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+          </div>
+          <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
+        </li>
+        <li class="pub reveal">
+          <span class="pub-year">[2]</span>
+          <div>
+            <p class="pub-title"><span class="ph">Publication title two</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+          </div>
+          <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
+        </li>
+        <li class="pub reveal">
+          <span class="pub-year">[3]</span>
+          <div>
+            <p class="pub-title"><span class="ph">Publication title three</span></p>
+            <p class="pub-venue"><span class="ph">Authors · Venue · Year</span></p>
+          </div>
+          <a class="pub-link" href="#"><span class="ph">PDF</span> ↗</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ FUN ============ -->
+    <section class="section fun-teaser">
+      <header class="section-head">
+        <span class="section-label reveal">Margin notes</span>
+        <h2 class="section-title reveal">Fun</h2>
+        <a class="link-arrow reveal" href="fun.html">More <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="fun-strip">
+        <a class="reveal" href="fun.html"><figure class="taped"><span class="tape" aria-hidden="true"></span><div class="img-ph" data-label="Photo"></div><figcaption><span class="ph">Fun caption</span></figcaption></figure></a>
+        <a class="reveal" href="fun.html"><figure class="taped"><span class="tape" aria-hidden="true"></span><div class="img-ph" data-label="Photo"></div><figcaption><span class="ph">Fun caption</span></figcaption></figure></a>
+      </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
+    <section class="section say-hello">
+      <header class="section-head">
+        <span class="section-label reveal">Correspondence</span>
+        <h2 class="section-title reveal">Contact</h2>
+      </header>
+      <p class="hello-line reveal"><a class="js-email" data-user="hyoungriver" data-domain="gmail.com" href="#contact">Email (enable JavaScript to see it)</a></p>
+      <p class="hello-links reveal">
+        <a class="link-arrow" href="https://www.linkedin.com/in/emily-heeyoung-ghang/">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="link-arrow" href="#"><span class="ph">Google Scholar</span> <span aria-hidden="true">↗</span></a>
+      </p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -139,10 +192,9 @@
       <a href="https://www.linkedin.com/in/emily-heeyoung-ghang/">LinkedIn</a>
     </span>
     <a href="privacy.html">Privacy</a>
-    <a href="#board">Back to top ↑</a>
+    <a href="#">Back to top ↑</a>
   </footer>
 
-  <script src="assets/js/board.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

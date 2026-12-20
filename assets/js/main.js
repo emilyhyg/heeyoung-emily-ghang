@@ -9,6 +9,32 @@
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
+  // Notebook entry date on the home page (today's date)
+  const today = document.getElementById("today");
+  if (today) today.textContent = new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "2-digit" });
+
+  // Contents list: show the hovered project's picture taped next to the cursor
+  const preview = document.querySelector(".toc-preview");
+  if (preview && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const figs = preview.querySelectorAll("figure");
+    const rows = document.querySelectorAll(".toc-row a");
+    let x = 0, y = 0, px = 0, py = 0, raf = null;
+    const follow = () => {
+      px += (x - px) * (reduce ? 1 : 0.18); py += (y - py) * (reduce ? 1 : 0.18);
+      preview.style.translate = `${px + 28}px ${py - preview.offsetHeight / 2}px`;
+      raf = Math.abs(x - px) + Math.abs(y - py) > 0.5 ? requestAnimationFrame(follow) : null;
+    };
+    rows.forEach((row, i) => {
+      row.addEventListener("mouseenter", (e) => {
+        figs.forEach((f, j) => f.classList.toggle("on", j === i));
+        if (!preview.classList.contains("show")) { px = x = e.clientX; py = y = e.clientY; }
+        preview.classList.add("show");
+      });
+      row.addEventListener("mouseleave", () => preview.classList.remove("show"));
+      row.addEventListener("mousemove", (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(follow); });
+    });
+  }
+
   // Email: assembled here so the address never appears whole in the HTML
   document.querySelectorAll(".js-email").forEach((a) => {
     const addr = a.dataset.user + "@" + a.dataset.domain;
