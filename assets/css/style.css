@@ -702,3 +702,23 @@ h1, h2, h3, .subject-heading, .proj-title, .clipping .pin-label, .next-title, .c
   background: #2b4fd6;
   box-shadow: inset 3px 3px 0 #7b97ff, inset -3px -3px 0 #16298a, 0 0 0 2px var(--outline), 3px 3px 0 rgba(30, 40, 80, .3);
 }
+
+/* ---------- CV AS A PAPER TAG ---------- */
+/* clipped paper lives on ::after so the outline and shadow (filter on the tag) follow the tag shape */
+.pin.cv, a.pin.cv:hover, a.pin.cv:focus-visible {
+  clip-path: none; outline: 0; box-shadow: none; background: transparent; isolation: isolate;
+  filter: drop-shadow(2px 0 0 var(--outline)) drop-shadow(-2px 0 0 var(--outline)) drop-shadow(0 2px 0 var(--outline)) drop-shadow(0 -2px 0 var(--outline)) drop-shadow(6px 6px 0 rgba(60, 35, 15, .32));
+}
+.pin.cv { padding: 2.6rem .8rem 1.6rem; width: 9.5%; min-width: 118px; }
+.cv::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: polygon(24% 0, 76% 0, 100% 15%, 100% 100%, 0 100%, 0 15%);
+  background:
+    /* reinforcement ring around the hole the pin goes through */
+    radial-gradient(circle at 50% 9px, #f1e3bd 0 11px, #b89a5c 11px 13px, transparent 13.5px),
+    /* fold line under the hole */
+    linear-gradient(transparent 29px, rgba(90, 60, 25, .28) 29px 31px, transparent 31px),
+    /* paper fibres */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 6px),
+    #e3c98f;
+}
