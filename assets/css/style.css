@@ -572,3 +572,13 @@ a.pin:hover, a.pin:focus-visible, .pin:hover { transform: rotate(0deg) scale(1.0
 .footer-contact { display: inline-flex; gap: 1.2rem; flex-wrap: wrap; }
 .footer-contact a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--holo-deep); text-underline-offset: 3px; }
 .footer-contact a:hover { color: var(--holo-deep); }
+
+/* back arrow to the landing page, top of every inner page */
+.back-link {
+  display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.6rem;
+  font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--holo-deep); text-decoration: none;
+}
+.back-link span { font-size: 1.15rem; transition: transform .3s var(--ease); }
+.back-link:hover span, .back-link:focus-visible span { transform: translateX(-5px); }
+.back-link { display: flex; width: max-content; }
