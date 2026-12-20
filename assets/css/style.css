@@ -14,7 +14,7 @@
 
 :root {
   color-scheme: light;
-  --bg: #f8f6f1;          /* off-white page */
+  --bg: #fcfbf8;          /* off-white page (almost white) */
   --paper: #ffffff;
   --ink: #1d1d1b;         /* pencil-dark text */
   --muted: #66655f;
@@ -88,7 +88,7 @@ p { margin: 0 0 1rem; }
   transition: transform .5s var(--ease), background .3s, border-color .3s;
   border-bottom: 1px solid transparent;
 }
-.site-header.scrolled { background: rgba(248, 246, 241, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+.site-header.scrolled { background: rgba(252, 251, 248, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
 /* The header stays visible on every section (sticky). */
 .brand { font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: -.01em; line-height: 1; }
 .nav { display: flex; gap: 2rem; }
@@ -315,7 +315,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-facts div { padding: 1rem 1rem 0 0; }
 .case-facts dt { font: 500 .7rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
 .case-facts dd { margin: 0; }
-.case-tabs { position: sticky; top: var(--header-h); z-index: 45; background: rgba(248, 246, 241, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.case-tabs { position: sticky; top: var(--header-h); z-index: 45; background: rgba(252, 251, 248, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .case-tabs-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); display: flex; justify-content: center; gap: 2rem; overflow-x: auto; scrollbar-width: none; }
 .case-tabs-inner::-webkit-scrollbar { display: none; }
 .case-tab { flex: none; padding: 1rem 0; font-size: .88rem; color: var(--muted); border-bottom: 2px solid transparent; transition: color .3s, border-color .3s; }
