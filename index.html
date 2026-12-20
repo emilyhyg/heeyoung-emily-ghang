@@ -110,8 +110,18 @@
           <a class="sticky-link" href="#"><span class="ph">LinkedIn</span></a>
         </div>
 
-        <!-- Pixel hologram projected over the board (drawn by board.js) -->
-        <canvas class="holo-canvas" width="32" height="32" aria-hidden="true"></canvas>
+        <!-- Hologram projected over the board -->
+        <svg class="holo-globe-board" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" class="hg-fill"/>
+          <circle cx="60" cy="60" r="46" class="hg-line"/>
+          <ellipse cx="60" cy="32" rx="37" ry="6.5" class="hg-line thin"/>
+          <ellipse cx="60" cy="60" rx="46" ry="8" class="hg-line thin"/>
+          <ellipse cx="60" cy="88" rx="37" ry="6.5" class="hg-line thin"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m1"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m2"/>
+          <circle cx="60" cy="60" r="3" class="hg-core"/>
+        </svg>
       </div>
       <p class="wall-caption" aria-hidden="true">Case board · select a card to inspect</p>
     </section>
