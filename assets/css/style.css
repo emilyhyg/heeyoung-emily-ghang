@@ -353,7 +353,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 860px) {
-  :root { --header-h: 72px; }
+  :root { --header-h: 76px; }
   .menu-toggle { display: inline-flex; align-items: center; }
   .nav {
     position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; gap: 1.2rem;
