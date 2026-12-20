@@ -1,7 +1,7 @@
 /* =========================================================
    "Lab notebook" design
-   Grid paper, a red margin line, a home wall of photos held up
-   by round stickers, handwritten notes in blue ink and mono labels.
+   Off-white page, a home wall of photos held up by round
+   stickers, serif headings, Inter for the menu and name.
    Change colors and fonts in :root below.
    ========================================================= */
 
@@ -14,15 +14,12 @@
 
 :root {
   color-scheme: light;
-  --bg: #fbfaf5;          /* notebook paper */
+  --bg: #f8f6f1;          /* off-white page */
   --paper: #ffffff;
   --ink: #1d1d1b;         /* pencil-dark text */
   --muted: #66655f;
   --line: rgba(29, 29, 27, .18);
   --accent: #2b4fd6;      /* blue ink: notes, links, hovers */
-  --grid: rgba(43, 79, 214, .09);      /* small grid squares */
-  --grid-bold: rgba(43, 79, 214, .16); /* every 5th line */
-  --margin: rgba(214, 64, 52, .45);    /* red margin line */
   --hl: rgba(255, 230, 90, .55);       /* highlighter */
   --s-green: #7d9f6c;  --s-blue: #7f9fd0;  --s-red: #c65a4c;  --s-brown: #9a7656;  --s-mustard: #d2aa4f; /* sticker colours */
   --ph: #ecebe4;
@@ -31,8 +28,6 @@
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
-  --sq: 24px;             /* grid square size */
-  --gutter: clamp(28px, 5vw, 72px); /* where the red margin line sits */
 
   --max: 1240px;
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -44,13 +39,6 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--ink);
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid-bold) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-bold) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: calc(var(--sq) * 5) calc(var(--sq) * 5), calc(var(--sq) * 5) calc(var(--sq) * 5), var(--sq) var(--sq), var(--sq) var(--sq);
-  background-position: -1px -1px;
   font: 400 1rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -77,17 +65,6 @@ p { margin: 0 0 1rem; }
   font: 500 10px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
 }
 
-/* Red margin line and punched holes down the left edge */
-body::before {
-  content: ""; position: fixed; top: 0; bottom: 0; left: var(--gutter); width: 1.5px;
-  background: var(--margin); pointer-events: none; z-index: 1;
-}
-body::after {
-  content: ""; position: fixed; top: 0; bottom: 0; left: clamp(6px, 1.6vw, 22px); width: 14px;
-  background: radial-gradient(circle at 7px 50%, rgba(29,29,27,.14) 6px, rgba(29,29,27,.05) 7px, transparent 7.5px) 0 0 / 14px 120px repeat-y;
-  pointer-events: none; z-index: 1;
-}
-
 /* Handwritten notes in blue ink: they "write themselves" in when they appear */
 .note {
   font-family: var(--hand); font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--accent);
@@ -110,23 +87,18 @@ body::after {
   transition: transform .5s var(--ease), background .3s, border-color .3s;
   border-bottom: 1px solid transparent;
 }
-.site-header.scrolled { background: rgba(251, 250, 245, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+.site-header.scrolled { background: rgba(248, 246, 241, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
 .site-header.hidden, .site-header.tabs-stuck { transform: translateY(-100%); }
-.site-header { padding-left: calc(var(--gutter) + 1.25rem); }
-body { padding-left: var(--gutter); }
-.brand { font-family: var(--serif); font-size: 1.35rem; line-height: 1; }
-.nav { display: flex; gap: .4rem; }
-/* Nav links look like coloured index tabs stuck to the page */
-.nav a {
-  position: relative; font: 500 .74rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-  padding: .6rem .85rem .55rem; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0;
-  background: var(--tab, #fff); transform: translateY(6px); transition: transform .35s var(--ease);
+.brand { font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: -.01em; line-height: 1; }
+.nav { display: flex; gap: 2rem; }
+/* Nav links: plain Inter text, underline slides in on hover and on the section in view */
+.nav a { position: relative; font: 400 .9rem/1 var(--sans); padding: .35rem 0; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease);
 }
-.nav a:nth-child(1) { --tab: #fde9b8; }
-.nav a:nth-child(2) { --tab: #d9e4ff; }
-.nav a:nth-child(3) { --tab: #ffd9d2; }
-.nav a:hover, .nav a.active { transform: translateY(0); }
-.nav a.active { box-shadow: inset 0 -2px 0 var(--accent); }
+.nav a:hover::after, .nav a.active::after { transform: scaleX(1); transform-origin: left; }
+.nav a.active { color: var(--accent); }
 .menu-toggle {
   display: none; font: 500 .75rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase;
   background: none; border: 1px solid var(--ink); color: var(--ink); border-radius: 99px;
@@ -337,7 +309,7 @@ html { scroll-padding-top: 70px; }
 .case-facts div { padding: 1rem 1rem 0 0; }
 .case-facts dt { font: 500 .7rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
 .case-facts dd { margin: 0; }
-.case-tabs { position: sticky; top: 0; z-index: 45; background: rgba(251, 250, 245, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.case-tabs { position: sticky; top: 0; z-index: 45; background: rgba(248, 246, 241, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .case-tabs-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); display: flex; justify-content: center; gap: 2rem; overflow-x: auto; scrollbar-width: none; }
 .case-tabs-inner::-webkit-scrollbar { display: none; }
 .case-tab { flex: none; padding: 1rem 0; font-size: .88rem; color: var(--muted); border-bottom: 2px solid transparent; transition: color .3s, border-color .3s; }
@@ -389,8 +361,8 @@ html { scroll-padding-top: 70px; }
     opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s;
   }
   .nav.open { opacity: 1; visibility: visible; }
-  .nav a { font-family: var(--serif); font-size: 2.8rem; line-height: 1.1; text-transform: none; letter-spacing: 0; transform: none; border: 0; background: none; padding: .2rem 0; }
-  .nav a.active { box-shadow: none; color: var(--accent); }
+  .nav a { font-size: 2rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; padding: .2rem 0; }
+  .nav a::after { display: none; }
   .nav a::after { display: none; }
   .nav-static { position: static; opacity: 1; visibility: visible; flex-direction: row; background: none; padding: 0; z-index: auto; }
   .nav-static a { font-family: var(--sans); font-size: .85rem; }
