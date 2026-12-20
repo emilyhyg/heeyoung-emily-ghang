@@ -8,7 +8,7 @@ A static site (plain HTML, CSS and a little JavaScript, no build step), made for
 - `projects/project-template.html`: a project page. Copy it once per project.
 - `assets/css/style.css`: all styling. Colors and fonts are at the top under "Design tokens".
 - `assets/js/main.js`: motion (fade-ins, header behavior, section tabs)
-- `assets/js/study.js`: draws the bookshelves behind the desk on the home page
+- `assets/js/board.js`: draws the strings on the detective's wall (edit LINKS at the top to change connections)
 - `assets/images/`: put your images here
 
 ## Placeholders

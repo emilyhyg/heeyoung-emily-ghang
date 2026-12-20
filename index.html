@@ -14,12 +14,12 @@
   <div class="progress" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#desk">H. Emily Ghang</a>
+    <a class="brand" href="#board">H. Emily Ghang</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
       <a href="#about">About</a>
       <a href="#research">Research</a>
-      <a href="#desk">Projects</a>
+      <a href="#board">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#fun">Fun</a>
       <a href="#contact">Contact</a>
@@ -28,76 +28,102 @@
 
   <main>
 
-    <!-- ============ STUDY (landing) ============ -->
-    <!-- The bookshelves behind the desk are drawn by assets/js/study.js.
-         Selected projects sit on the desk: copy one <a class="desk-item"> block per project (4 fit best, up to 6). -->
-    <section class="study" id="desk" aria-label="Selected projects on the desk">
-      <div class="study-wall" aria-hidden="true"></div>
-      <div class="lamp-glow" aria-hidden="true"></div>
+    <!-- ============ DETECTIVE'S WALL (landing) ============ -->
+    <!-- Everything pinned here is an overview. Strings are drawn by assets/js/board.js
+         from the data-pin names listed at the top of that file. -->
+    <section class="wall" id="board" aria-label="Case board">
+      <div class="hud" aria-hidden="true"><span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span></div>
+      <div class="board">
+        <svg class="strings" aria-hidden="true"></svg>
 
-      <div class="hud hud-top" aria-hidden="true">
-        <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
-      </div>
-
-      <div class="desk">
-        <div class="desk-surface">
-          <svg class="desk-lamp" viewBox="0 0 120 200" aria-hidden="true">
-            <ellipse cx="60" cy="192" rx="34" ry="7" fill="#5b3a22" opacity=".35"/>
-            <rect x="34" y="178" width="52" height="12" rx="4" fill="#b08a4a"/>
-            <rect x="57" y="78" width="6" height="102" fill="#a27c3f"/>
-            <path d="M14 82 Q60 28 106 82 Z" fill="#3f6b55"/>
-            <path d="M14 82 Q60 28 106 82" fill="none" stroke="#c9a65e" stroke-width="3"/>
-            <rect x="10" y="80" width="100" height="6" rx="3" fill="#c9a65e"/>
-            <ellipse cx="60" cy="88" rx="40" ry="5" fill="#fff4cf" opacity=".9"/>
-          </svg>
-
-          <div class="desk-items">
-          <a class="desk-item desk-item--folder" href="projects/project-template.html">
-            <span class="desk-item-card">
-              <span class="desk-item-media"><span class="img-ph" data-label="Project image"></span></span>
-              <span class="desk-item-title"><span class="ph">Project title one</span></span>
-            </span>
-            <span class="holo-tag" aria-hidden="true">Open file 01 →</span>
-          </a>
-          <a class="desk-item desk-item--photo" href="projects/project-template.html">
-            <span class="desk-item-card">
-              <span class="desk-item-media"><span class="img-ph" data-label="Project image"></span></span>
-              <span class="desk-item-title"><span class="ph">Project title two</span></span>
-            </span>
-            <span class="holo-tag" aria-hidden="true">Open file 02 →</span>
-          </a>
-          <a class="desk-item desk-item--notebook" href="projects/project-template.html">
-            <span class="desk-item-card">
-              <span class="desk-item-media"><span class="img-ph" data-label="Project image"></span></span>
-              <span class="desk-item-title"><span class="ph">Project title three</span></span>
-            </span>
-            <span class="holo-tag" aria-hidden="true">Open file 03 →</span>
-          </a>
-          <a class="desk-item desk-item--glass" href="projects/project-template.html">
-            <span class="desk-item-card">
-              <span class="desk-item-media"><span class="img-ph" data-label="Project image"></span></span>
-              <span class="desk-item-title"><span class="ph">Project title four</span></span>
-            </span>
-            <span class="holo-tag" aria-hidden="true">Open file 04 →</span>
-          </a>
-          </div>
-
-          <svg class="desk-props" viewBox="0 0 220 120" aria-hidden="true">
-            <rect x="20" y="70" width="120" height="16" rx="2" fill="#6f2f26"/>
-            <rect x="26" y="56" width="110" height="14" rx="2" fill="#3e5a4a"/>
-            <rect x="16" y="42" width="116" height="14" rx="2" fill="#b4924f"/>
-            <line x1="20" y1="78" x2="140" y2="78" stroke="#c9a65e" stroke-width="1"/>
-            <circle cx="178" cy="66" r="22" fill="none" stroke="#a27c3f" stroke-width="5"/>
-            <circle cx="178" cy="66" r="18" fill="#bfe9f5" opacity=".35"/>
-            <line x1="162" y1="82" x2="136" y2="110" stroke="#5b3a22" stroke-width="8" stroke-linecap="round"/>
-          </svg>
+        <!-- Subject card: short heading about you -->
+        <div class="pin subject" data-pin="subject">
+          <span class="pin-label">Subject</span>
+          <p class="subject-name">Heeyoung Emily Ghang</p>
+          <h1 class="subject-heading"><span class="ph">A short heading about you</span></h1>
+          <a class="subject-more" href="#about">Full profile →</a>
         </div>
-        <div class="desk-front" aria-hidden="true">
-          <span class="drawer"></span><span class="drawer"></span><span class="drawer"></span>
-        </div>
-      </div>
 
-      <p class="study-caption" aria-hidden="true">Selected projects · choose a file on the desk</p>
+        <!-- Research identity: typed note -->
+        <div class="pin note" data-pin="identity">
+          <span class="pin-label">Research identity</span>
+          <p class="typed"><span class="ph">Your research identity statement goes here, in your own words.</span></p>
+        </div>
+
+        <!-- CV: tag -->
+        <a class="pin cv" data-pin="cv" href="#">
+          <span class="cv-stamp">CV</span>
+          <span class="cv-text"><span class="ph">Download CV</span> ↓</span>
+        </a>
+
+        <a class="pin proj proj-1" data-pin="proj1" href="projects/project-template.html">
+          <span class="pin-label">Case 01</span>
+          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
+          <span class="proj-title"><span class="ph">Project title one</span></span>
+          <span class="holo-tag" aria-hidden="true">Open case →</span>
+        </a>
+        <a class="pin proj proj-2" data-pin="proj2" href="projects/project-template.html">
+          <span class="pin-label">Case 02</span>
+          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
+          <span class="proj-title"><span class="ph">Project title two</span></span>
+          <span class="holo-tag" aria-hidden="true">Open case →</span>
+        </a>
+        <a class="pin proj proj-3" data-pin="proj3" href="projects/project-template.html">
+          <span class="pin-label">Case 03</span>
+          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
+          <span class="proj-title"><span class="ph">Project title three</span></span>
+          <span class="holo-tag" aria-hidden="true">Open case →</span>
+        </a>
+        <a class="pin proj proj-4" data-pin="proj4" href="projects/project-template.html">
+          <span class="pin-label">Case 04</span>
+          <span class="proj-media"><span class="img-ph" data-label="Project image"></span></span>
+          <span class="proj-title"><span class="ph">Project title four</span></span>
+          <span class="holo-tag" aria-hidden="true">Open case →</span>
+        </a>
+
+        <!-- Selected publications: newspaper clipping -->
+        <div class="pin clipping" data-pin="pubs">
+          <span class="pin-label">Selected publications</span>
+          <ul>
+            <li><a href="#"><span class="ph">Publication title one</span> ↗</a></li>
+            <li><a href="#"><span class="ph">Publication title two</span> ↗</a></li>
+            <li><a href="#"><span class="ph">Publication title three</span> ↗</a></li>
+          </ul>
+          <a class="clip-more" href="#publications">All publications →</a>
+        </div>
+
+        <!-- Fun pictures: polaroids -->
+        <a class="pin polaroid pol-1" data-pin="fun1" href="#fun">
+          <span class="img-ph" data-label="Photo"></span>
+          <span class="pol-cap"><span class="ph">Fun caption</span></span>
+        </a>
+        <a class="pin polaroid pol-2" data-pin="fun2" href="#fun">
+          <span class="img-ph" data-label="Photo"></span>
+          <span class="pol-cap"><span class="ph">Fun caption</span></span>
+        </a>
+
+        <!-- Contact: sticky note -->
+        <div class="pin sticky" data-pin="contact">
+          <span class="pin-label">Contact</span>
+          <a class="js-email sticky-email" data-user="your.name" data-domain="example.com" href="#contact"><span class="ph">Email (enable JavaScript to see it)</span></a>
+          <a class="sticky-link" href="#"><span class="ph">Google Scholar</span></a>
+          <a class="sticky-link" href="#"><span class="ph">LinkedIn</span></a>
+        </div>
+
+        <!-- Hologram projected over the board -->
+        <svg class="holo-globe-board" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" class="hg-fill"/>
+          <circle cx="60" cy="60" r="46" class="hg-line"/>
+          <ellipse cx="60" cy="32" rx="37" ry="6.5" class="hg-line thin"/>
+          <ellipse cx="60" cy="60" rx="46" ry="8" class="hg-line thin"/>
+          <ellipse cx="60" cy="88" rx="37" ry="6.5" class="hg-line thin"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m1"/>
+          <ellipse cx="60" cy="60" rx="46" ry="46" class="hg-line thin meridian m2"/>
+          <circle cx="60" cy="60" r="3" class="hg-core"/>
+        </svg>
+      </div>
+      <p class="wall-caption" aria-hidden="true">Case board · select a card to inspect</p>
     </section>
 
     <!-- ============ ABOUT ============ -->
@@ -241,10 +267,10 @@
   <footer class="site-footer">
     <span>© <span id="year"></span> Heeyoung Emily Ghang</span>
     <a href="privacy.html">Privacy</a>
-    <a href="#desk">Back to top ↑</a>
+    <a href="#board">Back to top ↑</a>
   </footer>
 
-  <script src="assets/js/study.js"></script>
+  <script src="assets/js/board.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
