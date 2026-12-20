@@ -13,7 +13,7 @@
   document.querySelectorAll(".js-email").forEach((a) => {
     const addr = a.dataset.user + "@" + a.dataset.domain;
     a.href = "mailto:" + addr;
-    (a.querySelector(".ph") || a).textContent = addr;
+    a.textContent = addr; // real address: drop the yellow placeholder marker
   });
 
   // Links to other sites open in a new tab without giving that site access to this page
