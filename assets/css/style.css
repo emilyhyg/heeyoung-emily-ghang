@@ -250,15 +250,16 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: minmax(200px, 360px) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.portrait { margin: 0; width: min(100%, 260px); aspect-ratio: 4 / 5; position: sticky; top: 6rem; box-shadow: 0 10px 24px rgba(0,0,0,.12); rotate: -1deg; }
+/* photo centred in the empty space left of the text (its column plus half the gap) */
+.portrait { margin: 0; width: min(100%, 260px); justify-self: center; translate: calc(clamp(2rem, 6vw, 5rem) / 2) 0; aspect-ratio: 4 / 5; position: sticky; top: 6rem; box-shadow: 0 10px 24px rgba(0,0,0,.12); rotate: -1deg; }
 .portrait img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .about-lede { font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.12; margin-bottom: 2rem; }
 .about-text h2 { font-size: 1.6rem; margin: 0 0 1rem; }
 .about-text p { max-width: 62ch; }
 .about-text .link-arrow { margin-top: 1rem; }
-.updates { margin-top: 2.5rem; }
+.updates { margin-top: 2.5rem; max-width: 62ch; }
 .updates-title { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-bottom: .7rem; border-bottom: 1px solid var(--line); margin: 0; }
-.updates-list { list-style: none; margin: 0; padding: 0; max-height: 26rem; overflow-y: auto; }
+.updates-list { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow-y: auto; }
 .updates-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
 .updates-list time { justify-self: start; align-self: start; font: 500 .72rem/1.6 var(--mono); letter-spacing: .06em; color: var(--muted); }
 .updates-list p { margin: 0; }
@@ -381,7 +382,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   .w-name { min-height: 150px; }
   .w-cv, .w-contact { min-height: 150px; }
   .about-grid { grid-template-columns: 1fr; }
-  .portrait { position: static; max-width: 360px; }
+  .portrait { position: static; max-width: 360px; justify-self: start; translate: none; }
   .themes, .fun-lists, .case-facts { grid-template-columns: repeat(2, 1fr); }
   .theme, .theme + .theme { padding: 1.5rem 1rem 1.5rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
 }
