@@ -208,6 +208,30 @@ a.w:hover, .w:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: 0 2
 .w-contact { background: #dfe8f7; display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; }
 .w-contact a { border-bottom: 1px solid transparent; align-self: flex-start; overflow-wrap: anywhere; }
 .w-contact a:hover { color: var(--accent); border-color: currentColor; }
+/* Sunrise behind the wall: six half circles centred on the bottom edge.
+   Smallest = deepest colour, biggest = lightest. They grow slowly, one after another, then keep breathing gently. */
+.wall { position: relative; }
+.wall-grid { position: relative; z-index: 1; }
+.sunrise {
+  position: absolute; z-index: 0; bottom: 0; left: 50%; width: 100vw; height: 100%;
+  translate: -50% 0; overflow: hidden; pointer-events: none;
+}
+.sunrise span {
+  position: absolute; left: 50%; bottom: 0; width: var(--d); aspect-ratio: 2 / 1;
+  border-radius: 999px 999px 0 0; background: var(--c);
+  translate: -50% 0; transform-origin: 50% 100%; transform: scale(0);
+  animation: rise 4.5s cubic-bezier(.22, .8, .24, 1) forwards, breathe 9s ease-in-out infinite alternate;
+  animation-delay: var(--t), calc(var(--t) + 4.5s);
+}
+.sunrise span:nth-child(1) { --d: 118vw; --c: #fdf3ea; --t: 1.5s; }
+.sunrise span:nth-child(2) { --d: 96vw;  --c: #fce8d8; --t: 1.2s; }
+.sunrise span:nth-child(3) { --d: 76vw;  --c: #fbdac2; --t: .9s; }
+.sunrise span:nth-child(4) { --d: 57vw;  --c: #f9c9a6; --t: .6s; }
+.sunrise span:nth-child(5) { --d: 39vw;  --c: #f6b386; --t: .3s; }
+.sunrise span:nth-child(6) { --d: 22vw;  --c: #f29a66; --t: 0s; }
+@keyframes rise { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.035); } }
+
 /* where each piece sits on a computer screen (row start / column start / row end / column end, on a 12-column grid).
    The four selected projects sit side by side along the bottom row. */
 .w-portrait { grid-area: 1 / 1 / 4 / 3;   --r: -1deg; --i: 0; }
@@ -396,5 +420,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal, .rise, .w { opacity: 1; transform: none; }
   .w .sticker { scale: 1; }
+  .sunrise span { transform: scale(1); }
   .note { clip-path: none; }
 }
