@@ -520,7 +520,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 @media (max-width: 600px) { #projects .project:nth-child(3):last-child { grid-column: auto; width: auto; justify-self: stretch; } }
 
 /* Typography Art: six posters, 3 per row like Emily's reference layout */
-.case-gallery.poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.6rem, 1.6vw, 1.15rem); max-width: 570px; margin-inline: auto; }
+.case-gallery.poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 570px; margin-inline: auto; }
 @media (max-width: 600px) { .case-gallery.poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Extra line inside a fact (wraps even in a no-wrap fact) */
