@@ -341,12 +341,9 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .archived-projects .project-media { aspect-ratio: 16 / 9; }
 .all-research-projects .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .all-research-projects .project { grid-column: span 2; }
-/* Second row (cards 4 and 5) centred under the first row */
-.all-research-projects .project:nth-child(4) { grid-column: 2 / span 2; }
-.all-research-projects .project:nth-child(5) { grid-column: 4 / span 2; }
 @media (max-width: 600px) {
   .all-research-projects .project-grid { grid-template-columns: 1fr; }
-  .all-research-projects .project, .all-research-projects .project:nth-child(4), .all-research-projects .project:nth-child(5) { grid-column: auto; }
+  .all-research-projects .project { grid-column: auto; }
 }
 
 /* Fun page */
