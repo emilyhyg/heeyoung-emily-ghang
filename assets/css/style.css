@@ -326,6 +326,9 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .fun-card > img { width: 100%; }
 .fun-card:nth-child(even) { rotate: 1.2deg; }
 .fun-card:hover { rotate: 0deg; }
+/* multi-column layout clips anything above a card, so leave room for the sticker inside the card */
+.fun-card { padding-top: 12px; }
+.fun-wall .fun-card .sticker { top: 3px; }
 .fun-card .img-ph { min-height: 0; aspect-ratio: 4 / 5; }
 .fun-card:nth-child(3n+2) .img-ph { aspect-ratio: 1; }
 .fun-card:nth-child(3n) .img-ph { aspect-ratio: 4 / 3; }
