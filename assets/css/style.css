@@ -294,8 +294,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .updates { margin-top: 2.5rem; max-width: 62ch; }
 .updates-title { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding-bottom: .7rem; border-bottom: 1px solid var(--line); margin: 0; }
 .updates-list { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow-y: auto; }
-.updates-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
-.updates-list time { justify-self: start; align-self: start; font: 500 .72rem/1.6 var(--mono); letter-spacing: .06em; color: var(--muted); }
+.updates-list li { display: grid; grid-template-columns: 6.75rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.updates-list time { white-space: nowrap; justify-self: start; align-self: start; font: 500 .72rem/1.6 var(--mono); letter-spacing: .06em; color: var(--muted); }
 .updates-list p { margin: 0; }
 
 /* Research themes */
