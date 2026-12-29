@@ -392,6 +392,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-facts .fact-team dd span { display: block; font-size: .9rem; line-height: 1.45; }
 .case-facts .fact-team dd span + span { margin-top: .2rem; }
 .case-facts .fact-team dd b { font-weight: 500; }
+.case-facts .fact-link { display: block; margin-top: .5rem; width: fit-content; border-bottom: 1px solid currentColor; }
+.case-facts .fact-link:hover { color: var(--accent); }
 @media (max-width: 900px) { .case-facts .fact-team { grid-column: 1 / -1; } }
 .case-tabs { position: sticky; top: var(--header-h); z-index: 45; background: rgba(253, 253, 250, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .case-tabs-inner { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); display: flex; justify-content: safe center; gap: 2rem; overflow-x: auto; scrollbar-width: none; }
