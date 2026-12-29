@@ -349,13 +349,11 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-facts div { padding: 1rem 1rem 0 0; }
 .case-facts dt { font: 500 .7rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
 .case-facts dd { margin: 0; }
-.h2-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.25rem; row-gap: .25rem; }
+.h2-row { display: flex; flex-direction: column; align-items: flex-start; row-gap: .5rem; }
 .h2-row { margin-bottom: 1.2rem; }
 .nowrap { white-space: nowrap; }
 .balance { text-wrap: pretty; }
 .h2-row h2 { margin-bottom: 0; }
-@media (min-width: 900px) { .h2-row { flex-wrap: nowrap; } .h2-row h2 { white-space: nowrap; flex-shrink: 0; } .h2-caption { flex: none; white-space: nowrap; } }
-@media (max-width: 899px) { .br-wide { display: none; } }
 .h2-caption { font: 500 .72rem/1.4 var(--mono); letter-spacing: .08em; color: var(--muted); }
 .slide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); margin-top: 2rem; }
 .slide-grid figure { margin: 0; }
