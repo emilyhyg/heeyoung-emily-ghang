@@ -513,8 +513,12 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 }
 
 /* Selected Projects: lone third card centred on its row (Emily) */
-#projects .project:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - clamp(1.25rem, 3vw, 2.5rem)) / 2); }
-@media (max-width: 600px) { #projects .project:nth-child(3):last-child { grid-column: auto; width: auto; justify-self: stretch; } }
+/* selected cards: same size as All Research Projects (3 per row, 1600:1013) */
+#projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#projects .project:nth-child(even) { margin-top: 0; }
+#projects .project-media { aspect-ratio: 1600 / 1013; }
+#projects .project-meta h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
+@media (max-width: 600px) { #projects .project-grid { grid-template-columns: 1fr; } }
 
 /* Typography Art: six posters, 3 per row like Emily's reference layout */
 .case-gallery.poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 570px; margin-inline: auto; }
