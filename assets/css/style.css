@@ -368,6 +368,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-cover img { width: 100%; max-width: 760px; margin: 0 auto; box-shadow: 0 12px 28px rgba(0,0,0,.1); }
 .case-cover-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.5vw, 2rem); max-width: 880px; }
 .case-cover-pair img { max-width: none; margin: 0; }
+.case-pair-in-body { width: min(880px, 100vw - 2 * var(--pad)); max-width: none; padding: 0; margin: 2.5rem 0 0 50%; translate: -50% 0; }
 @media (max-width: 600px) { .case-cover-pair { grid-template-columns: 1fr; } }
 .case-figure { margin: 2rem 0; }
 .case-figure img { width: 100%; box-shadow: 0 10px 24px rgba(0,0,0,.1); }
