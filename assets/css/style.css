@@ -194,7 +194,7 @@ a.w:hover, .w:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: 0 2
 .w-name { background: #1d1d1b; color: #fbfaf5; display: flex; flex-direction: column; justify-content: flex-end; }
 .w-name h1 { font-size: clamp(1.9rem, 3.6vw, 3.3rem); line-height: .95; letter-spacing: -.02em; }
 .w-name em { color: #a9bdf5; }
-.w-intro { background: #e6e5e1; color: var(--ink); display: flex; flex-direction: column; }
+.w-intro { background: #efeeeb; color: var(--ink); display: flex; flex-direction: column; }
 .w-intro p { font-size: .9rem; line-height: 1.45; }
 .w-intro .w-lede { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05; margin-bottom: .7rem; }
 .w-intro .w-link { margin-top: auto; align-self: flex-start; }
