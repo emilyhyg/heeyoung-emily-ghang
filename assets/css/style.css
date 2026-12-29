@@ -337,6 +337,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .graphic-design-projects .project-media { aspect-ratio: 1; }
 .graphic-design-projects .project-meta h2 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
 .graphic-design-projects .project-meta p { font-size: .88rem; }
+.archived-projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.archived-projects .project-media { aspect-ratio: 16 / 9; }
 
 /* Fun page */
 .fun-title { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 22ch; margin-bottom: 3rem; }
@@ -491,7 +493,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   .pub { grid-template-columns: 1fr; gap: .4rem; }
   .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .graphic-design-projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .international-ai-projects .project-grid,
+  .international-ai-projects .project-grid, .archived-projects .project-grid,
   .project-grid, .case-gallery, .themes { grid-template-columns: minmax(0, 1fr); }
   .project:nth-child(even) { margin-top: 0; }
   .fun-lists, .case-facts { grid-template-columns: 1fr 1fr; }
