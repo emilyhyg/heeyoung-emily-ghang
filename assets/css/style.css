@@ -311,6 +311,12 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .project-meta p { color: var(--muted); font-size: .95rem; }
 .project:hover h2 { color: var(--accent); }
 .project.is-hidden { display: none; }
+/* Graphic design projects: smaller square cards, all four in one row */
+.graphic-design-projects .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
+.graphic-design-projects .project:nth-child(even) { margin-top: 0; }
+.graphic-design-projects .project-media { aspect-ratio: 1; }
+.graphic-design-projects .project-meta h2 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+.graphic-design-projects .project-meta p { font-size: .88rem; }
 
 /* Fun page */
 .fun-title { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 22ch; margin-bottom: 3rem; }
@@ -423,6 +429,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 @media (max-width: 600px) {
   .pub { grid-template-columns: 1fr; gap: .4rem; }
   .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .graphic-design-projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-grid, .case-gallery, .themes { grid-template-columns: 1fr; }
   .project:nth-child(even) { margin-top: 0; }
   .fun-lists, .case-facts { grid-template-columns: 1fr 1fr; }
