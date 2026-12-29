@@ -525,3 +525,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 /* Extra line inside a fact (wraps even in a no-wrap fact) */
 .case-facts .fact-line { display: block; white-space: normal; margin-top: .35rem; }
+
+/* Fun: hobby groups, each with its own photo wall (Emily) */
+.fun-group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.fun-group-title { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--serif); margin: 0 0 1.5rem; }
