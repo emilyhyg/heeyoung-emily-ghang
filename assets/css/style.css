@@ -337,6 +337,11 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 /* ---------- Project (case study) page ---------- */
 .nav-static a::after { display: none; }
 .case-hero { max-width: var(--max); margin: 0 auto; padding: 8rem var(--pad) 2rem; }
+.case-hero-row { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
+.case-hero-photo { position: relative; margin: 0; }
+.case-hero-photo img { width: 100%; box-shadow: 0 10px 26px rgba(0,0,0,.12); }
+.case-hero-photo .sticker { top: -9px; }
+@media (max-width: 700px) { .case-hero-row { grid-template-columns: 1fr; } .case-hero-photo { max-width: 260px; margin-top: .5rem; } }
 .eyebrow { display: block; margin-bottom: 1rem; }
 .case-title { font-size: clamp(3rem, 9vw, 7.5rem); line-height: .94; letter-spacing: -.03em; margin-bottom: 1.5rem; }
 .hero-lede { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.2; max-width: 32ch; }
