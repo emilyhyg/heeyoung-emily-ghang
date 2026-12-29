@@ -326,7 +326,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 /* International AI projects: three cards in one row */
 .international-ai-projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .international-ai-projects .project:nth-child(even) { margin-top: 0; }
-.international-ai-projects .project-media { aspect-ratio: 1600 / 1013; overflow: hidden; }
+.international-ai-projects .project-media { aspect-ratio: 1600 / 1013; }
 .international-ai-projects .img-fanta { object-position: 50% 62%; }
 .international-ai-projects .img-nus { object-position: 50% 30%; }
 .international-ai-projects .img-bridge { object-position: 50% 55%; }
