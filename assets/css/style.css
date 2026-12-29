@@ -238,7 +238,14 @@ a.w:hover, .w:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: 0 2
 .w-f2       { grid-area: 1 / 10 / 4 / 13; --r: -.8deg; --y: 8px; --i: 3; }
 .w-f2 > img { object-position: 50% 70%; }
 .w-f1 > img { object-position: 50% 62%; }
-.w-f1 .w-caption { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 2px 16px rgba(0,0,0,.55); }
+/* clickable chip caption (cafe photo): see-through white pill so it reads as a link */
+.w-caption.w-chip {
+  left: 8px; bottom: 8px; right: auto; max-width: calc(100% - 16px); padding: .28rem .55rem .3rem .42rem; border-radius: 14px;
+  background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--ink); text-shadow: none; font-family: var(--sans); font-size: .64rem; font-weight: 500; letter-spacing: -.005em; line-height: 1.2;
+  box-shadow: 0 1px 6px rgba(0,0,0,.12); transition: background .25s;
+}
+a.w:hover .w-caption.w-chip { background: rgba(255,255,255,.92); }
 .w-pubs     { grid-area: 3 / 3 / 6 / 7;   --r: -.6deg; --y: 6px; --i: 4; }
 .w-f1       { grid-area: 4 / 1 / 6 / 3;   --r: .9deg; --y: 10px; --i: 5; }
 .w-cv       { grid-area: 4 / 7 / 6 / 9;  --r: -1.2deg; --y: 10px; --i: 6; }
