@@ -205,6 +205,8 @@ a.w:hover, .w:hover { rotate: 0deg; transform: translateY(-4px); box-shadow: 0 2
 .w-pubs ul { list-style: none; margin: 0 0 .7rem; padding: 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.2; }
 .w-pubs li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
 .w-pubs li a:hover { color: var(--accent); }
+.w-pubs .pub-sub { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.3; color: var(--muted); }
+.w-pubs li a:hover .pub-sub { color: inherit; }
 .w-contact { background: #dfe8f7; display: flex; flex-direction: column; gap: .35rem; font-size: .88rem; }
 .w-contact a { border-bottom: 1px solid transparent; align-self: flex-start; overflow-wrap: anywhere; }
 .w-contact a:hover { color: var(--accent); border-color: currentColor; }
