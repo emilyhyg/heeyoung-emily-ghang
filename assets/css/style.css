@@ -543,3 +543,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .project-meta h2 .h2-sub { display: block; margin-top: .3rem; font-size: .62em; line-height: 1.25; }
 .project-media > img.img-contain { object-fit: contain; background: #fff; }
 .project-media > img.img-top { object-position: center top; }
+.updates-list p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.updates-list p a:hover { color: var(--accent); }
+#selected-kant { scroll-margin-top: calc(var(--header-h) + 2rem); }
