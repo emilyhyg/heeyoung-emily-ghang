@@ -326,6 +326,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 /* International AI projects: three cards in one row */
 .international-ai-projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .international-ai-projects .project:nth-child(even) { margin-top: 0; }
+.international-ai-projects .project-media { aspect-ratio: 1600 / 1013; overflow: hidden; }
 .international-ai-projects .project-meta h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
 /* Graphic design projects: smaller square cards, all four in one row */
 .graphic-design-projects .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
