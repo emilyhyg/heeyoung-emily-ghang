@@ -554,3 +554,5 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .industry-projects .project-meta p { font-size: .88rem; }
 .hero-lede.hero-lede-wide { max-width: none; }
 .ko-sans { font-family: "Inter", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: .82em; }
+.case-facts.facts-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 600px) { .case-facts.facts-3 { grid-template-columns: 1fr; } }
