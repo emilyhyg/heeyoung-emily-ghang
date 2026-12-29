@@ -350,6 +350,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .slide-grid a:hover img { transform: translateY(-3px); }
 .slide-grid figcaption { font: 500 .7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .7rem; }
 .slide-grid figcaption a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.slide-grid-pack { grid-template-columns: 16fr 6.75fr; align-items: start; }
 @media (max-width: 600px) { .slide-grid { grid-template-columns: 1fr; } }
 .case-facts .fact-nowrap dd { white-space: nowrap; }
 @media (max-width: 600px) { .case-facts .fact-nowrap { grid-column: 1 / -1; } }
