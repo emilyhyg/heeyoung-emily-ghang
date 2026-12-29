@@ -534,3 +534,4 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .book-cover-grid img { width: 100%; height: auto; box-shadow: 0 6px 18px rgba(0,0,0,.1); }
 .project-meta h2 .h2-sub { display: block; margin-top: .3rem; font-size: .62em; line-height: 1.25; }
 .project-media > img.img-contain { object-fit: contain; background: #fff; }
+.project-media > img.img-top { object-position: center top; }
