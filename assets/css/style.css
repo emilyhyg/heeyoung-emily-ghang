@@ -514,3 +514,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   .sunrise span { transform: scale(1); }
   .note { clip-path: none; }
 }
+
+/* Selected Projects: lone third card centred on its row (Emily) */
+#projects .project:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; width: calc((100% - clamp(1.25rem, 3vw, 2.5rem)) / 2); }
+@media (max-width: 600px) { #projects .project:nth-child(3):last-child { grid-column: auto; width: auto; justify-self: stretch; } }
