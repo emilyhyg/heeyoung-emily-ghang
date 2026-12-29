@@ -333,7 +333,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .fun-card:nth-child(3n+2) .img-ph { aspect-ratio: 1; }
 .fun-card:nth-child(3n) .img-ph { aspect-ratio: 4 / 3; }
 .fun-card figcaption { margin-top: .6rem; font-size: .88rem; color: var(--muted); }
-.fun-lists { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); margin-top: 3rem; }
+.fun-lists { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); margin-top: 3rem; }
 .fun-list { padding: 1.5rem 1.25rem 0 0; }
 .fun-list h3 { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; }
 .fun-list p { font-family: var(--hand); font-weight: 600; color: var(--accent); font-size: 1.9rem; line-height: 1.1; }
