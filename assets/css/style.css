@@ -483,7 +483,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
   .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .graphic-design-projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .international-ai-projects .project-grid,
-  .project-grid, .case-gallery, .themes { grid-template-columns: 1fr; }
+  .project-grid, .case-gallery, .themes { grid-template-columns: minmax(0, 1fr); }
   .project:nth-child(even) { margin-top: 0; }
   .fun-lists, .case-facts { grid-template-columns: 1fr 1fr; }
 }
