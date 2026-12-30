@@ -592,7 +592,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .pw-8 { --a: 3 / 4; --r: -.7deg; grid-area: 1 / 4 / span 2 / 5; }
 @media (max-width: 600px) { .photo-wall .pw { grid-area: auto; } }
 @media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.intro-split { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
+.intro-split { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; margin-top: 1.5rem; }
 .intro-split figure { margin: 0; }
 .intro-split img { display: block; width: 100%; height: auto; box-shadow: 0 10px 24px rgba(0,0,0,.1); }
 .intro-split .intro-text p:first-child { margin-top: 0; }
