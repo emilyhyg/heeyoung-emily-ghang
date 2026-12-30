@@ -589,7 +589,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .pw-7 { --a: 1400 / 783; --r: .6deg; grid-area: 2 / 1; }
 .pw-2 { --a: 3 / 4; --r: .8deg; grid-area: 1 / 2 / span 2 / 3; }
 .pw-4 { --a: 3 / 4; --r: -1deg; grid-area: 1 / 3 / span 2 / 4; }
-.pw-5 { --a: 3 / 2; --r: .9deg; grid-area: 1 / 4; }
-.pw-8 { --a: 3 / 2; --r: -.7deg; grid-area: 2 / 4; }
+.pw-8 { --a: 3 / 4; --r: -.7deg; grid-area: 1 / 4 / span 2 / 5; }
 @media (max-width: 600px) { .photo-wall .pw { grid-area: auto; } }
 @media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
