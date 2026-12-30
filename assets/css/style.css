@@ -337,7 +337,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .graphic-design-projects .project-media { aspect-ratio: 1; }
 .graphic-design-projects .project-meta h2 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
 .graphic-design-projects .project-meta p { font-size: .88rem; }
-.archived-projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.archived-projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .archived-projects .project-media { aspect-ratio: 16 / 9; }
 .all-research-projects .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .all-research-projects .project { grid-column: span 2; }
