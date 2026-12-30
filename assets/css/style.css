@@ -567,3 +567,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-gallery.films-grid img { aspect-ratio: 16 / 9; object-fit: cover; }
 .case-gallery.films-grid figcaption { font: 400 .88rem/1.5 var(--sans, "Inter", sans-serif); letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: .6rem; }
 .case-gallery.films-grid figcaption b { font-weight: 500; color: var(--ink); }
+.film-note { margin-top: 2.2rem; color: var(--muted); }
+.film-note .film-note-ko { color: var(--ink); font-weight: 500; }
+.film-note .film-note-ko .ko-sans { font-size: 1em; }
