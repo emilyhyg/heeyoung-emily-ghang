@@ -584,12 +584,14 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .photo-wall .pw:hover { rotate: 0deg; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 34px rgba(0,0,0,.16); }
 .photo-wall .pw > img, .photo-wall .pw > .img-ph { display: block; width: 100%; min-height: 0; height: auto; aspect-ratio: var(--a, 4 / 5); object-fit: cover; box-shadow: none; }
 .photo-wall .img-ph { background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,.05) 14px 15px), #cfc8ba; }
-.pw-1 { --a: 4 / 5; --r: -1.2deg; }
-.pw-2 { --a: 1;     --r: .8deg;  --y: 18px; }
-.pw-3 { --a: 3 / 4; --r: -.6deg; --y: 6px; }
-.pw-4 { --a: 4 / 3; --r: 1.3deg; --y: 24px; }
-.pw-5 { --a: 4 / 3; --r: .9deg;  --y: -10px; }
-.pw-6 { --a: 3 / 4; --r: -1.1deg; --y: 8px; }
-.pw-7 { --a: 1;     --r: 1deg;   --y: -4px; }
-.pw-8 { --a: 4 / 5; --r: -.8deg; --y: 12px; }
-@media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.photo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pw-1 { --a: 3 / 2; --r: -1.2deg; }
+.pw-2 { --a: 3 / 4; --r: .8deg;  --y: 10px; }
+.pw-3 { --a: 3 / 4; --r: -.6deg; --y: 4px; }
+.pw-4 { --a: 3 / 4; --r: 1.1deg; --y: -6px; }
+.pw-5 { --a: 3 / 4; --r: -.9deg; }
+.pw-6 { --a: 3 / 4; --r: .7deg;  --y: 8px; }
+.pw-6 > img { object-position: 50% 30%; }
+.pw-7 { --a: 1400 / 783; --r: -.5deg; grid-column: span 2; }
+.pw-8 { --a: 3 / 2; --r: 1deg; --y: 6px; }
+@media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pw-7 { grid-column: 1 / -1; } }
