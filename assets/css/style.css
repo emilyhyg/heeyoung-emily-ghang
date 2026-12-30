@@ -598,9 +598,22 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .intro-split .intro-text p:first-child { margin-top: 0; }
 @media (max-width: 700px) { .intro-split { grid-template-columns: minmax(0, 1fr); } .intro-split figure { max-width: 320px; } }
 /* default loose tilts for any other photo wall (hackathon) */
-.photo-wall:not(.nus-wall) .pw:nth-child(4n+1) { --r: -1.1deg; }
-.photo-wall:not(.nus-wall) .pw:nth-child(4n+2) { --r: .8deg; --y: 14px; }
-.photo-wall:not(.nus-wall) .pw:nth-child(4n+3) { --r: -.6deg; --y: 4px; }
-.photo-wall:not(.nus-wall) .pw:nth-child(4n) { --r: 1.2deg; --y: 18px; }
-.photo-wall:not(.nus-wall) .pw:nth-child(3n+2) { --a: 1; }
-.photo-wall:not(.nus-wall) .pw:nth-child(3n) { --a: 4 / 3; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(4n+1) { --r: -1.1deg; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(4n+2) { --r: .8deg; --y: 14px; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(4n+3) { --r: -.6deg; --y: 4px; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(4n) { --r: 1.2deg; --y: 18px; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(3n+2) { --a: 1; }
+.photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(3n) { --a: 4 / 3; }
+
+/* Hackathon photo wall: 4 columns, photos keep their own shapes */
+.hack-wall { align-items: start; }
+.hack-wall .hw-col { display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 30px); min-width: 0; }
+.hack-wall .hw-col:nth-child(even) { padding-top: 14px; }
+.hack-wall .hk-1 { --a: 3 / 4; --r: -1.1deg; }
+.hack-wall .hk-3 { --a: 3 / 2; --r: .7deg; }
+.hack-wall .hk-2 { --a: 787 / 1400; --r: .9deg; }
+.hack-wall .hk-8 { --a: 16 / 9; --r: -.6deg; }
+.hack-wall .hk-6 { --a: 787 / 1400; --r: -.8deg; }
+.hack-wall .hk-4 { --a: 3 / 2; --r: 1deg; }
+.hack-wall .hk-7 { --a: 787 / 1400; --r: 1.1deg; }
+.hack-wall .hk-5 { --a: 4 / 3; --r: -.9deg; }
