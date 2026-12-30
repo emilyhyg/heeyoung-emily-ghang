@@ -578,3 +578,18 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr .706fr .706fr; gap: 12px; align-items: start; margin-inline: calc(50% - min(500px, 50vw - var(--pad))); }
 @media (max-width: 600px) { .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr; margin-inline: 0; } }
 .case-cover.cover-sm img { max-width: 600px; }
+/* Project page photo wall (NUS): loose grid of photos held by round stickers, like the home wall */
+.photo-wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px) clamp(14px, 2vw, 26px); max-width: 1000px; padding-top: 14px; overflow: visible; align-items: start; }
+.photo-wall .pw { position: relative; margin: 0; rotate: var(--r, 0deg); translate: 0 var(--y, 0); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 22px rgba(0,0,0,.1); transition: rotate .45s var(--ease), box-shadow .45s; }
+.photo-wall .pw:hover { rotate: 0deg; box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 18px 34px rgba(0,0,0,.16); }
+.photo-wall .pw > img, .photo-wall .pw > .img-ph { display: block; width: 100%; min-height: 0; height: auto; aspect-ratio: var(--a, 4 / 5); object-fit: cover; box-shadow: none; }
+.photo-wall .img-ph { background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,.05) 14px 15px), #cfc8ba; }
+.pw-1 { --a: 4 / 5; --r: -1.2deg; }
+.pw-2 { --a: 1;     --r: .8deg;  --y: 18px; }
+.pw-3 { --a: 3 / 4; --r: -.6deg; --y: 6px; }
+.pw-4 { --a: 4 / 3; --r: 1.3deg; --y: 24px; }
+.pw-5 { --a: 4 / 3; --r: .9deg;  --y: -10px; }
+.pw-6 { --a: 3 / 4; --r: -1.1deg; --y: 8px; }
+.pw-7 { --a: 1;     --r: 1deg;   --y: -4px; }
+.pw-8 { --a: 4 / 5; --r: -.8deg; --y: 12px; }
+@media (max-width: 600px) { .photo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
