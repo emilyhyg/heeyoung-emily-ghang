@@ -575,6 +575,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-refs li + li { margin-top: .35rem; }
 .case-refs a { color: inherit; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 
-.case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr .706fr .706fr; gap: 10px; align-items: start; }
-@media (max-width: 600px) { .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr; } }
+.case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr .706fr .706fr; gap: 12px; align-items: start; margin-inline: calc(50% - min(500px, 50vw - var(--pad))); }
+@media (max-width: 600px) { .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr; margin-inline: 0; } }
 .case-cover.cover-sm img { max-width: 600px; }
