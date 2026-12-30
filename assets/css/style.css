@@ -565,3 +565,5 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .case-cover figcaption b { font-weight: 500; color: var(--ink); }
 /* REMI film references: same 16:9 frame for mixed-size stills */
 .case-gallery.films-grid img { aspect-ratio: 16 / 9; object-fit: cover; }
+.case-gallery.films-grid figcaption { font: 400 .88rem/1.5 var(--sans, "Inter", sans-serif); letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: .6rem; }
+.case-gallery.films-grid figcaption b { font-weight: 500; color: var(--ink); }
