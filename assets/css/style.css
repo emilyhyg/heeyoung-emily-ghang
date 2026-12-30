@@ -606,14 +606,13 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .photo-wall:not(.nus-wall):not(.hack-wall) .pw:nth-child(3n) { --a: 4 / 3; }
 
 /* Hackathon photo wall: 4 columns, photos keep their own shapes */
-.hack-wall { align-items: start; }
+.hack-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 .hack-wall .hw-col { display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 30px); min-width: 0; }
 .hack-wall .hw-col:nth-child(even) { padding-top: 14px; }
 .hack-wall .hk-1 { --a: 3 / 4; --r: -1.1deg; }
 .hack-wall .hk-3 { --a: 3 / 2; --r: .7deg; }
 .hack-wall .hk-2 { --a: 787 / 1400; --r: .9deg; }
 .hack-wall .hk-8 { --a: 16 / 9; --r: -.6deg; }
-.hack-wall .hk-6 { --a: 787 / 1400; --r: -.8deg; }
 .hack-wall .hk-4 { --a: 3 / 2; --r: 1deg; }
 .hack-wall .hk-7 { --a: 787 / 1400; --r: 1.1deg; }
 .hack-wall .hk-5 { --a: 4 / 3; --r: -.9deg; }
