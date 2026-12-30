@@ -556,3 +556,4 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .ko-sans { font-family: "Inter", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: .82em; }
 .case-facts.facts-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 600px) { .case-facts.facts-3 { grid-template-columns: 1fr; } }
+.case-title .h1-sub { display: block; margin-top: .6rem; font-size: .42em; line-height: 1.15; letter-spacing: 0; }
