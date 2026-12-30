@@ -558,3 +558,6 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 @media (max-width: 600px) { .case-facts.facts-3 { grid-template-columns: 1fr; } }
 .case-title .h1-sub { display: block; margin-top: .6rem; font-size: .42em; line-height: 1.15; letter-spacing: 0; }
 .case-title .h1-sub-sm { font-size: .36em; }
+
+/* one centred image in a gallery (REMI final prototype) */
+.case-gallery.gallery-single { grid-template-columns: minmax(0, 380px); justify-content: center; }
