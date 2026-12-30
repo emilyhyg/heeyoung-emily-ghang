@@ -577,3 +577,4 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr .706fr .706fr; gap: 10px; align-items: start; }
 @media (max-width: 600px) { .case-gallery.exhibit-pair { grid-template-columns: .75fr .707fr; } }
+.case-cover.cover-sm img { max-width: 600px; }
