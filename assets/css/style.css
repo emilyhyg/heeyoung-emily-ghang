@@ -625,9 +625,8 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 .archive-toggle > summary:hover .archive-title { text-decoration: underline; text-underline-offset: 3px; }
 .archive-toggle > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .archive-toggle .project-grid { margin-top: 2rem; }
-.archive-toggle .archive-hint { color: var(--muted); margin-left: .2rem; }
-.archive-toggle .archive-hint::before { content: "("; }
-.archive-toggle .archive-hint::after { content: ")"; }
 .archive-toggle .when-open { display: none; }
 .archive-toggle[open] .when-open { display: inline; }
 .archive-toggle[open] .when-closed { display: none; }
+.archive-toggle > summary.section-label { opacity: .45; transition: opacity .2s ease; }
+.archive-toggle > summary.section-label:hover, .archive-toggle[open] > summary.section-label { opacity: 1; }
