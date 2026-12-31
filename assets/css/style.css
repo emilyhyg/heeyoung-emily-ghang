@@ -348,7 +348,7 @@ html { scroll-padding-top: calc(var(--header-h) + 16px); }
 
 /* Fun page */
 .fun-title { font-size: clamp(2rem, 4.6vw, 3.6rem); max-width: 22ch; margin-bottom: 3rem; }
-.fun-wall { columns: 3 240px; column-gap: 1.5rem; }
+.fun-wall { columns: 4 180px; column-gap: 1.5rem; }
 .fun-card { position: relative; break-inside: avoid; margin: 0 0 2rem; rotate: -1deg; transition: rotate .5s var(--ease); }
 .fun-card .img-ph, .fun-card > img { box-shadow: 0 10px 24px rgba(0,0,0,.1); }
 .fun-card > img { width: 100%; }
